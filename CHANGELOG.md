@@ -4,6 +4,11 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.3 (2026-12-13)
+
+### Changed
+- **Camera megapixels say when they're the app size:** some phone makers (Fairphone, for one) keep a camera's full resolution for their own camera app and only give other apps a reduced size. The 0.1.2 fix can't see past that, so on those phones a 50 MP camera still reads as about 13 MP. The cameras test now labels such a number "13 MP for apps", so a report doesn't suggest the camera is worse than its spec sheet. Phones that do report the full resolution show the plain megapixels as before.
+
 ## v0.1.2 (2026-12-13)
 
 Fixes from the first full hands-on test (all 22 tests) on a Fairphone 6.

@@ -33,6 +33,8 @@ data class Cam(
     val physicalId: String?,
     val facing: Int?,
     val pixels: Size?,
+    /** False when the phone only tells apps a reduced (binned) size, so [pixels] may be below the spec sheet. */
+    val fullSize: Boolean,
     val focalMm: Float?,
     val flash: Boolean,
     val ois: Boolean,
@@ -81,6 +83,8 @@ object CameraProbe {
         // so a 50 MP camera would read as 12.5 MP. The full-resolution array is the one on the box.
         pixels = c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE_MAXIMUM_RESOLUTION)
             ?: c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE),
+        // Some makers (Fairphone, for one) keep the full resolution for their own camera app.
+        fullSize = c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE_MAXIMUM_RESOLUTION) != null,
         focalMm = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.firstOrNull(),
         flash = c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true,
         ois = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)?.any { it != 0 } == true,
@@ -94,7 +98,10 @@ object CameraProbe {
                 else -> R.string.cam_external
             },
         )
-        val mp = cam.pixels?.let { " · " + Fmt.megapixels(it.width, it.height) } ?: ""
+        val mp = cam.pixels?.let {
+            val size = Fmt.megapixels(it.width, it.height)
+            " · " + if (cam.fullSize) size else context.getString(R.string.cam_mp_apps, size)
+        } ?: ""
         val focal = cam.focalMm?.let { " · " + Fmt.dec(it.toDouble()) + " mm" } ?: ""
         return "$side ${index + 1}$mp$focal"
     }

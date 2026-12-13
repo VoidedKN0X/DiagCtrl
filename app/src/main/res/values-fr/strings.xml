@@ -367,6 +367,7 @@
     <string name="src_other">Autre</string>
     <string name="cam_front">Avant</string>
     <string name="cam_back">Arrière</string>
+    <string name="cam_mp_apps">%1$s pour les apps</string>
     <string name="cam_external">Externe</string>
     <string name="sim_ready">Prête</string>
     <string name="sim_absent">Aucune</string>
