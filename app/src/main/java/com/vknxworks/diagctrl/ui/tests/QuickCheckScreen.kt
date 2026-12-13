@@ -131,7 +131,7 @@ fun QuickCheckScreen() {
                         stringResource(id.title),
                         when {
                             running -> stringResource(R.string.running)
-                            r != null && id in doneThisRun -> r.details.firstOrNull()?.let { "${it.label}: ${it.value}" }
+                            r != null && id in doneThisRun -> r.headline(stringResource(R.string.v_note))
                             else -> stringResource(R.string.waiting)
                         },
                         icon = id.icon(),

@@ -279,6 +279,7 @@
     <string name="v_tone_level">Toonniveau</string>
     <string name="v_clarity">Toon boven ruis</string>
     <string name="v_not_heard">De microfoon hoorde de toon niet</string>
+    <string name="v_wrong_route">De telefoon speelde de toon via een andere speaker af, dus deze werd niet gecontroleerd. Speel hem opnieuw af en luister.</string>
     <string name="v_not_heard_short">niet gehoord</string>
     <string name="v_needs_mic_permission">Heeft de microfoontoestemming nodig</string>
     <string name="v_mic_n">Microfoon %1$s</string>

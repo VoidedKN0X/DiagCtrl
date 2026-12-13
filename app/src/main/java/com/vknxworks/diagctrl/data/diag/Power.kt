@@ -36,10 +36,10 @@ object PowerProbe {
         val temp = i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
         val mv = i.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1)
         val cycles = i.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1)
-        // Microamperes; some phones report it the other way round, or in milliamperes.
+        // Microamperes, as Android documents it. The sign differs between phones, so only the size is used.
         val now = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)?.takeIf { it != Int.MIN_VALUE && it != 0 }
         val counter = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)?.takeIf { it > 0 && it != Int.MIN_VALUE }
-        val ma = now?.let { val a = abs(it.toDouble()); if (a > 20_000) a / 1000.0 else a }
+        val ma = now?.let { abs(it.toDouble()) / 1000.0 }
         return PowerState(
             level = if (level >= 0 && scale > 0) level.toDouble() / scale else null,
             health = i.getIntExtra(BatteryManager.EXTRA_HEALTH, BatteryManager.BATTERY_HEALTH_UNKNOWN),

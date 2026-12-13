@@ -284,6 +284,7 @@
     <string name="v_tone_level">Tone level</string>
     <string name="v_clarity">Tone over noise</string>
     <string name="v_not_heard">The microphone didn\'t pick up the tone</string>
+    <string name="v_wrong_route">The phone played the tone through another speaker, so this one wasn\'t checked. Play it again and listen.</string>
     <string name="v_not_heard_short">not heard</string>
     <string name="v_needs_mic_permission">Needs the microphone permission</string>
     <string name="v_mic_n">Microphone %1$s</string>

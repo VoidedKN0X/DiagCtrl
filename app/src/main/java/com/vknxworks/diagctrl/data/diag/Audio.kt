@@ -28,6 +28,8 @@ data class Loop(
     /** Everything recorded, dB below full scale. */
     val totalDb: Double,
     val recorded: Boolean,
+    /** Where Android actually played the tone (an AudioDeviceInfo type), or null if it didn't say. */
+    val routedTo: Int? = null,
 )
 
 /**
@@ -99,10 +101,12 @@ object AudioProbe {
             .setBufferSizeInBytes(tone.size * 2)
             .build()
         val buffer = ShortArray(total)
+        var routed: Int? = null
         try {
             if (earpiece) {
                 am.mode = AudioManager.MODE_IN_COMMUNICATION
                 am.availableCommunicationDevices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE }?.let { am.setCommunicationDevice(it) }
+                output(context, AudioDeviceInfo.TYPE_BUILTIN_EARPIECE)?.let { track.setPreferredDevice(it) }
             } else {
                 // Not to headphones or a Bluetooth speaker that happens to be connected.
                 output(context, AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)?.let { track.setPreferredDevice(it) }
@@ -123,6 +127,8 @@ object AudioProbe {
                 }
                 delay(250)
                 track.play()
+                delay(200)
+                routed = runCatching { track.routedDevice?.type }.getOrNull()
                 reader.await()
             }
         } finally {
@@ -143,6 +149,7 @@ object AudioProbe {
             toneDb = Tone.dbfs(sqrt(2 * tonePower)),
             totalDb = Tone.dbfs(Tone.rms(buffer)),
             recorded = Tone.rms(buffer) > 0.0,
+            routedTo = routed,
         )
     }
 
@@ -152,7 +159,8 @@ object AudioProbe {
 
     fun details(context: Context, loop: Loop): List<Detail> = listOf(
         Detail(context.getString(R.string.v_tone_level), Fmt.db(loop.toneDb) + "FS"),
-        Detail(context.getString(R.string.v_clarity), "× " + Fmt.int(loop.prominence.coerceAtMost(9_999_999.0))),
+        // The tone's power over the noise around it, in dB (capped: past 60 dB it's simply clear).
+        Detail(context.getString(R.string.v_clarity), Fmt.db((10 * kotlin.math.log10(loop.prominence.coerceAtLeast(1.0))).coerceAtMost(60.0))),
     )
 
     /** Loudspeaker or earpiece. A tone that wasn't heard needs a person to listen ([Outcome.SKIPPED]). */
@@ -164,6 +172,11 @@ object AudioProbe {
         }
         val loop = loop(context, earpiece)
         val d = details(context, loop)
+        // The phone may quietly play "earpiece" sound through the loudspeaker; then the earpiece wasn't tested.
+        val wanted = if (earpiece) AudioDeviceInfo.TYPE_BUILTIN_EARPIECE else AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
+        if (loop.routedTo != null && loop.routedTo != wanted) {
+            return TestResult(id, Outcome.SKIPPED, d + Detail(context.getString(R.string.v_note), context.getString(R.string.v_wrong_route)))
+        }
         return if (heard(loop, earpiece)) TestResult(id, Outcome.PASS, d)
         else TestResult(id, Outcome.SKIPPED, d + Detail(context.getString(R.string.v_note), context.getString(R.string.v_not_heard)))
     }
@@ -284,6 +297,7 @@ object AudioProbe {
                 if (earpiece) {
                     am.mode = AudioManager.MODE_IN_COMMUNICATION
                     am.availableCommunicationDevices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE }?.let { am.setCommunicationDevice(it) }
+                    output(context, AudioDeviceInfo.TYPE_BUILTIN_EARPIECE)?.let { track.setPreferredDevice(it) }
                 } else {
                     output(context, AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)?.let { track.setPreferredDevice(it) }
                 }

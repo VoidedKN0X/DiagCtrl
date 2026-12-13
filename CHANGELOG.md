@@ -4,6 +4,19 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.1 (2026-12-13)
+
+Fixes from the first test runs on a phone (Fairphone 6, Android 17).
+
+### Fixed
+- **Earpiece test:** some phones quietly play "earpiece" sound through the loudspeaker, which made the earpiece pass without being tested. The tone is now sent to the earpiece more firmly, and the test checks where Android really played it; if it went to another speaker, the test asks you to listen instead of passing.
+- **Memory size:** a phone that reports a little more than its memory size (for example 12.04 GB on a 12 GB phone) was shown as the next size up (16 GB). It now shows the size it's sold with.
+- **Charging current:** the current was read as milliamperes while Android gives microamperes, so a full battery showed thousands of milliamperes. It now shows the right value, on the Device tab and in the charging test.
+
+### Changed
+- **Tone over noise** in the speaker and earpiece results is shown in decibels (up to 60 dB, which means plainly clear) instead of a huge multiplier.
+- **Skipped tests say why in the list:** the Tests tab and the quick check now show a skipped or failed test's note (for example "Turn on Bluetooth to test it") instead of its first measurement.
+
 ## v0.1.0 (2026-12-13)
 
 The first release of DiagCtrl: an offline app that tests every part of a phone and turns the results into a report.

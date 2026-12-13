@@ -284,6 +284,7 @@
     <string name="v_tone_level">Tonpegel</string>
     <string name="v_clarity">Ton über Rauschen</string>
     <string name="v_not_heard">Das Mikrofon hat den Ton nicht gehört</string>
+    <string name="v_wrong_route">Das Telefon hat den Ton über einen anderen Lautsprecher abgespielt, dieser wurde also nicht geprüft. Spiel ihn erneut ab und hör hin.</string>
     <string name="v_not_heard_short">nicht gehört</string>
     <string name="v_needs_mic_permission">Braucht die Mikrofonberechtigung</string>
     <string name="v_mic_n">Mikrofon %1$s</string>

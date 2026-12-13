@@ -284,6 +284,7 @@
     <string name="v_tone_level">Niveau de la tonalité</string>
     <string name="v_clarity">Tonalité sur bruit</string>
     <string name="v_not_heard">Le micro n\'a pas capté la tonalité</string>
+    <string name="v_wrong_route">Le téléphone a joué la tonalité par un autre haut-parleur, celui-ci n\'a donc pas été vérifié. Rejouez-la et écoutez.</string>
     <string name="v_not_heard_short">pas entendu</string>
     <string name="v_needs_mic_permission">Nécessite l\'autorisation du micro</string>
     <string name="v_mic_n">Micro %1$s</string>

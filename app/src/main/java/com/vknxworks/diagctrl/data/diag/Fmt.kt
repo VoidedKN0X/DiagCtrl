@@ -25,7 +25,8 @@ object Fmt {
      */
     fun marketedRamGb(totalBytes: Long): Int? {
         val gb = totalBytes / 1e9
-        return listOf(1, 2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24, 32, 64).firstOrNull { it >= gb && it - gb < it * 0.25 }
+        // Up to 3 % over counts as that size: some phones report slightly more than they're sold with.
+        return listOf(1, 2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24, 32, 64).firstOrNull { it * 1.03 >= gb && it - gb < it * 0.25 }
     }
 
     fun percent(v: Double): String = "${(v * 100).roundToInt()} %"

@@ -119,7 +119,7 @@ fun TestsScreen() {
                     val r = results[t]
                     GroupRow(
                         stringResource(t.title),
-                        r?.details?.firstOrNull()?.let { "${it.label}: ${it.value}" } ?: stringResource(t.summary),
+                        r?.headline(stringResource(R.string.v_note)) ?: stringResource(t.summary),
                         icon = t.icon(),
                         onClick = { nav.navigate(TestRoute(t.name)) },
                         trailing = r?.let { res -> @Composable { OutcomeTag(res.outcome) } },

@@ -35,7 +35,17 @@ data class TestResult(
     val at: Long = System.currentTimeMillis(),
     /** The outcome was chosen by the person running the test, not measured by the app. */
     val manual: Boolean = false,
-)
+) {
+    /**
+     * One line for a list: for a test that didn't pass, its note (what to do) if it has one, since that's
+     * what matters there; otherwise the first measured value.
+     */
+    fun headline(noteLabel: String): String? {
+        val note = details.lastOrNull { it.label == noteLabel }
+        val d = if (outcome != Outcome.PASS && note != null) note else details.firstOrNull()
+        return d?.let { if (it.label == noteLabel) it.value else "${it.label}: ${it.value}" }
+    }
+}
 
 /** A saved test report. */
 @Serializable
