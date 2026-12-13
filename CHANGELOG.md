@@ -4,9 +4,9 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## Unreleased
+## v0.1.4 (2026-12-13)
 
-Built and checked by CI only: nothing in this had been run on a phone when it was pushed.
+Built and checked by CI only: nothing in this release had been run on a phone when it was published.
 
 ### New
 - **Give permissions back.** When you're done testing someone's phone, tap **Give permissions back** at the bottom of the Tests tab (after at least one test) or on a saved report. DiagCtrl then hands back its camera, microphone, location and nearby-devices access on that phone: Android takes it back as soon as you leave DiagCtrl (the app closes then), and the row says so until then. Your reports stay; the next test simply asks for access again. Before, DiagCtrl kept that access on the customer's phone until it was uninstalled. Uninstalling afterwards is still the best, and the README now says both. In English, Dutch, French and German.
