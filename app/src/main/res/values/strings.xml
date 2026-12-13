@@ -427,4 +427,10 @@
         <item quantity="one">%d problem found</item>
         <item quantity="other">%d problems found</item>
     </plurals>
+    <string name="give_permissions_back">Give permissions back</string>
+    <string name="give_permissions_back_sub">Done with this phone? Hand back camera, microphone, location and nearby devices access</string>
+    <string name="give_permissions_back_pending">Android takes them back as soon as you leave DiagCtrl</string>
+    <string name="give_permissions_back_title">Give permissions back?</string>
+    <string name="give_permissions_back_body">DiagCtrl hands back its access to the camera, microphone, location and nearby devices on this phone. Android takes it back as soon as you leave DiagCtrl, and DiagCtrl closes then. Your saved reports stay. The next test asks for access again.</string>
+    <string name="give_permissions_back_confirm">Give back</string>
 </resources>

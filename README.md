@@ -59,7 +59,7 @@ If the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X
 
 Settings and About are behind your profile picture at the top right of every tab.
 
-**Testing someone else's phone:** install DiagCtrl on it, run the tests, share the PDF to yourself, then uninstall DiagCtrl. Uninstalling removes every report from that phone.
+**Testing someone else's phone:** install DiagCtrl on it, run the tests, share the PDF to yourself, then tap **Give permissions back** (on the Tests tab or the report) so DiagCtrl hands back its camera, microphone, location and nearby-devices access as soon as you leave it. Best of all, uninstall DiagCtrl afterwards: that removes every report from that phone.
 
 ## Is it safe to install?
 
@@ -86,8 +86,8 @@ Settings and About are behind your profile picture at the top right of every tab
 | Microphone | The microphone test, and the speaker and earpiece tests, which record their own tone. Recordings stay in memory and are never saved. |
 | Camera | One frame from each camera, shown on screen and never saved. The flash test. |
 | Location | GPS satellites and time to a fix (the position itself is never shown or kept), and the Wi-Fi scan, which Android ties to location. |
-| Nearby devices (Wi-Fi and Bluetooth) | A short scan that counts networks and devices nearby. Names and addresses are never kept. |
-| Wi-Fi state | Whether Wi-Fi is on, its supported bands and standard, and the scan. Not internet access. |
+| Nearby devices (Wi-Fi and Bluetooth) | A short scan that counts networks and devices nearby. Names and addresses are never kept. Declared as "never used for location", so Android doesn't treat these scans as location access (it then leaves some beacon-type Bluetooth devices out of the count). |
+| Wi-Fi state (and change Wi-Fi state) | Whether Wi-Fi is on, its supported bands and standard, and starting the scan. Not internet access. |
 | NFC | Reading a card held to the phone, only to see that the antenna works. |
 | Vibrate | The vibration test. |
 | Change audio settings | Raising the volume for the speaker test and putting it back afterwards. |
@@ -96,6 +96,8 @@ Settings and About are behind your profile picture at the top right of every tab
 | Hide other apps' floating windows over the PIN screen | While the lock or PIN screen, or a delete confirmation, is showing, other apps' floating windows are hidden over it. No prompt. |
 
 No storage, contacts, phone, call log or notification permission.
+
+When you're done testing a phone, **Give permissions back** (Tests tab, or a saved report) hands back camera, microphone, location and nearby-devices access. Android takes them back as soon as you leave DiagCtrl; the next test asks again.
 
 ## App lock
 
@@ -118,7 +120,7 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - Saved reports are stored encrypted on the phone (AES-256-GCM, with a key protected by the phone's secure hardware). That works without a PIN and is separate from the app lock.
 - Microphone recordings and camera frames are only kept in memory for the test and never written to storage.
 - Wi-Fi and Bluetooth scans only count what they find. GPS only counts satellites. Nothing about networks, devices or your position is stored or shown.
-- A PDF you share is written to DiagCtrl's private cache first; it's replaced the next time you share one.
+- A PDF you share is written to DiagCtrl's private cache first, unencrypted, because the other app has to read it. That copy is deleted 10 minutes after you share it, at the next start of DiagCtrl, the next time you share a PDF, and by **Delete all reports** and **Forgot PIN?**, whichever comes first.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
 
 ## Limits

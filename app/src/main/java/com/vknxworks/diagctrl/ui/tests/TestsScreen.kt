@@ -138,6 +138,8 @@ fun TestsScreen() {
                 )
             }
         }
+        // Done with this phone: hand back camera, microphone, location and nearby-devices access.
+        if (done > 0) GivePermissionsBackGroup()
     }
     if (confirmReset) {
         ConfirmDialog(

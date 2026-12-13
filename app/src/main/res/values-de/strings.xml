@@ -427,4 +427,10 @@
         <item quantity="one">%d Problem gefunden</item>
         <item quantity="other">%d Probleme gefunden</item>
     </plurals>
+    <string name="give_permissions_back">Berechtigungen zurückgeben</string>
+    <string name="give_permissions_back_sub">Fertig mit diesem Handy? Gib den Zugriff auf Kamera, Mikrofon, Standort und Geräte in der Nähe zurück</string>
+    <string name="give_permissions_back_pending">Android nimmt sie zurück, sobald du DiagCtrl verlässt</string>
+    <string name="give_permissions_back_title">Berechtigungen zurückgeben?</string>
+    <string name="give_permissions_back_body">DiagCtrl gibt seinen Zugriff auf Kamera, Mikrofon, Standort und Geräte in der Nähe auf diesem Handy zurück. Android nimmt ihn zurück, sobald du DiagCtrl verlässt, und DiagCtrl schließt sich dann. Deine gespeicherten Berichte bleiben. Der nächste Test fragt wieder nach dem Zugriff.</string>
+    <string name="give_permissions_back_confirm">Zurückgeben</string>
 </resources>

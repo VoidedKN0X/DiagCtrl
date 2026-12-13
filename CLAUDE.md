@@ -25,7 +25,9 @@ Offline phone tests and reports in the VKNXWorks Ctrl series. Kotlin, Jetpack Co
 - `ReportRepository` accepts both sealed and ordinary files (`SealedFile.isSealed`). Without a data key it reads and writes the ordinary file as before. All of it runs on `Dispatchers.IO`.
 - An ordinary file only becomes a sealed one through `SealedFile.sealInPlace`. Never replace an existing `data.key`, and never create a Keystore key on the decrypt path (`KeystoreAes.existing`).
 - A sealed file that can't be opened is never overwritten: it is renamed to `reports.json.unreadable`, a new list starts (`ReportRepository.setAside` shows a note on the Reports tab), and it is merged back when it opens at a later start. Only `clear()` deletes it.
-- Shared PDFs are written to `cacheDir/reports/` (emptied before each share) and handed out through the FileProvider.
+- Shared PDFs are written to `cacheDir/reports/` through `data/report/SharedPdfCache` and handed out through the FileProvider. The plaintext copy is deleted before each share, 10 minutes after a share (unless a newer share replaced it), at every app start, and by "Delete all reports" and "Forgot PIN?". Never leave it longer.
+- "Give permissions back" (`ui/tests/PermissionsBackRow.kt`, Tests tab and report screen) calls `revokeSelfPermissionsOnKill` for the granted `ALL_TEST_PERMISSIONS`. `BLUETOOTH_SCAN` and `NEARBY_WIFI_DEVICES` are `neverForLocation`; scans must only count.
+- The app lock has no "Calculate pop-up" side trip (that's SumCtrl only); don't copy it back.
 
 ## Testing on a phone
 

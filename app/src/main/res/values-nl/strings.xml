@@ -422,4 +422,10 @@
         <item quantity="one">%d probleem gevonden</item>
         <item quantity="other">%d problemen gevonden</item>
     </plurals>
+    <string name="give_permissions_back">Toestemmingen teruggeven</string>
+    <string name="give_permissions_back_sub">Klaar met deze gsm? Geef de toegang tot camera, microfoon, locatie en apparaten in de buurt terug</string>
+    <string name="give_permissions_back_pending">Android neemt ze terug zodra je DiagCtrl verlaat</string>
+    <string name="give_permissions_back_title">Toestemmingen teruggeven?</string>
+    <string name="give_permissions_back_body">DiagCtrl geeft de toegang tot de camera, microfoon, locatie en apparaten in de buurt op deze gsm terug. Android neemt die terug zodra je DiagCtrl verlaat, en DiagCtrl sluit dan. Je bewaarde rapporten blijven. De volgende test vraagt de toegang opnieuw.</string>
+    <string name="give_permissions_back_confirm">Teruggeven</string>
 </resources>

@@ -124,6 +124,7 @@ private fun ReportGroup(settings: AppSettings, set: ((AppSettings) -> AppSetting
             onDismiss = { confirmClear = false },
             onConfirm = {
                 c.reports.clear()
+                c.clearSharedPdfs()
                 confirmClear = false
             },
         )

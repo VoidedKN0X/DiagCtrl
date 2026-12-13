@@ -18,9 +18,15 @@
     <!-- Wi-Fi test: is Wi-Fi on, supported bands, and a scan that counts networks (names are never kept). -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
-    <!-- Bluetooth test: a short scan that counts devices nearby (their names and addresses are never kept). -->
-    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <!-- neverForLocation: DiagCtrl only counts, it never works out where the phone is. The Wi-Fi scan results
+         still need ACCESS_FINE_LOCATION above (an Android rule), which is why that one stays. -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+    <!-- Bluetooth test: a short scan that counts devices nearby (their names and addresses are never kept).
+         neverForLocation: Android then leaves some beacon-type devices out of the scan, so the count can be a bit
+         lower than without it. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- NFC test: reads any card held to the phone, only to see that the antenna works. -->
     <uses-permission android:name="android.permission.NFC" />

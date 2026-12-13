@@ -72,7 +72,6 @@ import com.vknxworks.diagctrl.ui.theme.Gutter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /** The Reports tab: every saved report, newest first. */
 @Composable
@@ -200,9 +199,7 @@ fun ReportScreen(id: Long) {
         scope.launch {
             val file = withContext(Dispatchers.IO) {
                 runCatching {
-                    val dir = File(context.cacheDir, "reports").apply { mkdirs() }
-                    dir.listFiles()?.forEach { it.delete() }
-                    val f = File(dir, ReportExport.fileName(report, "pdf"))
+                    val f = c.sharedPdfs.newFile(ReportExport.fileName(report, "pdf"))
                     f.outputStream().use { ReportExport.pdf(context, report, it) }
                     f
                 }.getOrNull()
@@ -220,6 +217,8 @@ fun ReportScreen(id: Long) {
             send.clipData = ClipData.newRawUri(file.name, uri)
             AppLock.expectReturn()
             runCatching { context.startActivity(Intent.createChooser(send, context.getString(R.string.share_pdf))) }
+            // The plaintext copy is only needed while the other app picks it up.
+            c.scheduleSharedPdfCleanup()
         }
     }
 
@@ -251,6 +250,8 @@ fun ReportScreen(id: Long) {
                 })
                 GroupRow(stringResource(R.string.share_text), stringResource(R.string.share_text_sub), icon = Icons.AutoMirrored.Outlined.ShortText, onClick = ::shareText)
             }
+            // After saving the report the job on this phone is usually done: offer to hand the test access back.
+            com.vknxworks.diagctrl.ui.tests.GivePermissionsBackGroup()
             DetailGroup(stringResource(R.string.report_device), report.device)
             Category.entries.forEach { cat ->
                 val rows = report.results.filter { it.id.category == cat }

@@ -6,6 +6,7 @@ import com.vknxworks.diagctrl.data.crypto.DataKeyStore
 import com.vknxworks.diagctrl.data.crypto.KeystoreWrapper
 import com.vknxworks.diagctrl.data.diag.DiagSession
 import com.vknxworks.diagctrl.data.lock.LockVault
+import com.vknxworks.diagctrl.data.report.SharedPdfCache
 import com.vknxworks.diagctrl.data.settings.AppSettings
 import com.vknxworks.diagctrl.data.settings.SettingsRepository
 import com.vknxworks.diagctrl.ui.lock.AppLock
@@ -13,6 +14,8 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Manual dependency container; one per process. */
@@ -31,6 +34,23 @@ class AppContainer(val context: Context) {
      */
     private val dataKeys = DataKeyStore(context.filesDir, KeystoreWrapper("diagctrl_data_at_rest"))
     val reports = ReportRepository(context, appScope, dataKeys)
+
+    /** The plaintext copy of a shared PDF; deleted as soon as it isn't needed (see [SharedPdfCache]). */
+    val sharedPdfs = SharedPdfCache(SharedPdfCache.dirIn(context.cacheDir))
+
+    /** Deletes a shared PDF copy left from an earlier run (the app was closed before its timed cleanup). */
+    fun clearSharedPdfs() {
+        appScope.launch(Dispatchers.IO) { runCatching { sharedPdfs.clear() } }
+    }
+
+    /** After a share starts: the copy goes [SharedPdfCache.AFTER_SHARE_MS] later, unless a newer share replaced it. */
+    fun scheduleSharedPdfCleanup() {
+        val share = sharedPdfs.current
+        appScope.launch(Dispatchers.IO) {
+            delay(SharedPdfCache.AFTER_SHARE_MS)
+            runCatching { sharedPdfs.clearIfStill(share) }
+        }
+    }
 
     /** The tests run in this session. Kept here so they survive switching tabs and rotating the phone. */
     val session = DiagSession()
@@ -55,6 +75,7 @@ class AppContainer(val context: Context) {
      */
     suspend fun forgetEverything() {
         reports.clear()
+        withContext(Dispatchers.IO) { runCatching { sharedPdfs.clear() } }
         session.clear()
         settings.update { AppSettings() }
         vault.disable()

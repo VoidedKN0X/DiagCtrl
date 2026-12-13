@@ -4,6 +4,21 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## Unreleased
+
+Built and checked by CI only: nothing in this had been run on a phone when it was pushed.
+
+### New
+- **Give permissions back.** When you're done testing someone's phone, tap **Give permissions back** at the bottom of the Tests tab (after at least one test) or on a saved report. DiagCtrl then hands back its camera, microphone, location and nearby-devices access on that phone: Android takes it back as soon as you leave DiagCtrl (the app closes then), and the row says so until then. Your reports stay; the next test simply asks for access again. Before, DiagCtrl kept that access on the customer's phone until it was uninstalled. Uninstalling afterwards is still the best, and the README now says both. In English, Dutch, French and German.
+
+### Security
+- **The shared PDF doesn't stay in the cache any more.** "Share PDF" has to write an unencrypted copy of the report (with its title, note and your business and contact details) to DiagCtrl's private cache so the other app can read it. That copy used to stay until the next share, even after **Delete all reports** or **Forgot PIN?**. Now it is deleted 10 minutes after the share, at the next start of DiagCtrl, and right away by Delete all reports and Forgot PIN?. If you ever share to an app that only picks the file up much later, share it again.
+- **Nearby-devices scans are declared as never used for location.** The Wi-Fi and Bluetooth scans only count networks and devices, and Android is now told so (`neverForLocation`), so it doesn't treat them as location access. Location is still asked for the GPS test and because Android needs it for the Wi-Fi scan results. **Check on a phone:** with this flag Android leaves some beacon-type Bluetooth devices out of scans, so the Bluetooth device count can be a little lower than before.
+- Removed unused app-lock code copied from SumCtrl (the "Calculate pop-up" side trip). It was never used in DiagCtrl, so nothing changes for you; it just can't be wired up by mistake later.
+
+### Documentation
+- README: the permission table now mentions "change Wi-Fi state" (used to start the Wi-Fi scan).
+
 ## v0.1.3 (2026-12-13)
 
 ### Changed

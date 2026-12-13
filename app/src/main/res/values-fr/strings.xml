@@ -427,4 +427,10 @@
         <item quantity="one">%d problème trouvé</item>
         <item quantity="other">%d problèmes trouvés</item>
     </plurals>
+    <string name="give_permissions_back">Rendre les autorisations</string>
+    <string name="give_permissions_back_sub">Terminé avec ce téléphone ? Rendez l\'accès à l\'appareil photo, au micro, à la position et aux appareils à proximité</string>
+    <string name="give_permissions_back_pending">Android les reprend dès que vous quittez DiagCtrl</string>
+    <string name="give_permissions_back_title">Rendre les autorisations ?</string>
+    <string name="give_permissions_back_body">DiagCtrl rend son accès à l\'appareil photo, au micro, à la position et aux appareils à proximité sur ce téléphone. Android le reprend dès que vous quittez DiagCtrl, qui se ferme alors. Vos rapports enregistrés sont conservés. Le prochain test redemandera l\'accès.</string>
+    <string name="give_permissions_back_confirm">Rendre</string>
 </resources>
