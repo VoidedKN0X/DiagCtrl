@@ -9,7 +9,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 Fixes from the first full hands-on test (all 22 tests) on a Fairphone 6.
 
 ### Fixed
-- **Camera megapixels:** cameras with a "Quad-Bayer" sensor (most 48 and 50 MP cameras) report a binned picture size to apps, so a 50 MP camera was listed as about 13 MP. The cameras test and the Device tab now use the sensor's full resolution when the phone reports it, so the number matches the one on the box.
+- **Camera megapixels:** cameras with a "Quad-Bayer" sensor (most 48 and 50 MP cameras) report a binned picture size to apps, so a 50 MP camera was listed as about 13 MP. The cameras test now uses the sensor's full resolution when the phone reports it, so the number matches the one on the box.
 
 ### Changed
 - **Fingerprint and face result:** a successful scan now says "Finger recognised: Yes". The "Not recognised: 0" line, which read like a failure, is renamed to "Missed scans" and only shows when a scan actually missed.
