@@ -122,6 +122,11 @@ fun QuickCheckScreen() {
                 QuickCheck.order.forEach { id ->
                     val r = results[id]
                     val running = current == id
+                    val trailing: (@Composable () -> Unit)? = when {
+                        running -> { { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = CtrlColors.Accent) } }
+                        r != null && id in doneThisRun -> { { OutcomeTag(r.outcome) } }
+                        else -> null
+                    }
                     GroupRow(
                         stringResource(id.title),
                         when {
@@ -131,11 +136,7 @@ fun QuickCheckScreen() {
                         },
                         icon = id.icon(),
                         onClick = if (finished || id in doneThisRun) ({ nav.navigate(TestRoute(id.name)) }) else null,
-                        trailing = when {
-                            running -> @Composable { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = CtrlColors.Accent) }
-                            r != null && id in doneThisRun -> @Composable { OutcomeTag(r.outcome) }
-                            else -> null
-                        },
+                        trailing = trailing,
                     )
                 }
             }
