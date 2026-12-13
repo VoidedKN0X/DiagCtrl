@@ -339,7 +339,8 @@
     <string name="v_far">loin</string>
     <string name="v_kind">Type</string>
     <string name="v_strong_biometric">Fort (classe 3)</string>
-    <string name="v_not_recognised">Non reconnu</string>
+    <string name="v_not_recognised">Scans manqués</string>
+    <string name="v_recognised">Doigt reconnu</string>
     <string name="v_fingerprint">Empreinte</string>
     <string name="v_face">Visage</string>
     <string name="v_iris">Iris</string>

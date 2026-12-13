@@ -334,7 +334,8 @@
     <string name="v_far">ver</string>
     <string name="v_kind">Type</string>
     <string name="v_strong_biometric">Sterk (klasse 3)</string>
-    <string name="v_not_recognised">Niet herkend</string>
+    <string name="v_not_recognised">Mislukte scans</string>
+    <string name="v_recognised">Vinger herkend</string>
     <string name="v_fingerprint">Vingerafdruk</string>
     <string name="v_face">Gezicht</string>
     <string name="v_iris">Iris</string>

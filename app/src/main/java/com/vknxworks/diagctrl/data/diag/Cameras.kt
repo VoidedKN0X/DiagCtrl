@@ -77,7 +77,10 @@ object CameraProbe {
         id = id,
         physicalId = physical,
         facing = c.get(CameraCharacteristics.LENS_FACING),
-        pixels = c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE),
+        // Quad-Bayer sensors (most 48/50 MP cameras) report their binned size as the normal pixel array,
+        // so a 50 MP camera would read as 12.5 MP. The full-resolution array is the one on the box.
+        pixels = c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE_MAXIMUM_RESOLUTION)
+            ?: c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE),
         focalMm = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.firstOrNull(),
         flash = c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true,
         ois = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)?.any { it != 0 } == true,

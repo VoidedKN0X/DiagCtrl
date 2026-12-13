@@ -339,7 +339,8 @@
     <string name="v_far">fern</string>
     <string name="v_kind">Typ</string>
     <string name="v_strong_biometric">Stark (Klasse 3)</string>
-    <string name="v_not_recognised">Nicht erkannt</string>
+    <string name="v_not_recognised">Fehlgeschlagene Scans</string>
+    <string name="v_recognised">Finger erkannt</string>
     <string name="v_fingerprint">Fingerabdruck</string>
     <string name="v_face">Gesicht</string>
     <string name="v_iris">Iris</string>

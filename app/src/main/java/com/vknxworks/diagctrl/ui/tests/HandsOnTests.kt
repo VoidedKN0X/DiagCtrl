@@ -178,10 +178,12 @@ fun BiometricTest(host: TestHost) {
     var misses by remember { mutableIntStateOf(0) }
     var message by remember { mutableStateOf<String?>(null) }
     val kinds = remember { BiometricProbe.kinds(context) }
-    fun details() = listOfNotNull(
+    fun details(recognised: Boolean? = null) = listOfNotNull(
         kinds.takeIf { it.isNotBlank() }?.let { Detail(context.getString(R.string.v_kind), it) },
         Detail(context.getString(R.string.v_strong_biometric), context.getString(if (BiometricProbe.strong(context)) R.string.v_yes else R.string.v_no)),
-        Detail(context.getString(R.string.v_not_recognised), misses.toString()),
+        recognised?.let { Detail(context.getString(R.string.v_recognised), context.getString(if (it) R.string.v_yes else R.string.v_no)) },
+        // Only worth a line when a scan actually missed.
+        misses.takeIf { it > 0 }?.let { Detail(context.getString(R.string.v_not_recognised), it.toString()) },
     )
     // Coming back from the phone's settings after adding a fingerprint.
     LaunchedEffect(AppLock.returns) { state = BiometricProbe.state(context) }
@@ -208,7 +210,7 @@ fun BiometricTest(host: TestHost) {
                     .build()
                 prompt.authenticate(CancellationSignal(), activity.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                     override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                        host.pass(*details().toTypedArray())
+                        host.pass(*details(recognised = true).toTypedArray())
                     }
 
                     override fun onAuthenticationFailed() {
