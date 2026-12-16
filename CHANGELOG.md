@@ -4,6 +4,18 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.6 (2026-12-16)
+
+Checked on phones with a debug build before this release was published: the tests list, the storage, memory and battery tests, reports, the device page, Back, the app being closed by Android in the background, large text and display size, landscape, light theme and every language. The camera, microphone, sound, Wi-Fi, Bluetooth, NFC, GPS and fingerprint tests were not run for this release.
+
+### Fixed
+- **Back tapped twice quickly** (for example on Settings or the profile page) no longer closes the main screen too: it used to leave an empty screen with only the tab bar until you switched tabs.
+- **Switch explanations in Settings are never cut short.** With larger text or a longer translation they ended in "…" after three lines; they now show in full.
+
+### Changed
+- **Large text and display size:** every tab in the tab bar keeps its full size, and the selected tab shows its name only when it fits whole (otherwise just its icon). Empty and error messages keep clear of the tab bar and scroll when they don't fit.
+- **Landscape:** screens keep clear of side navigation buttons and the camera cutout on phones that have them at the side.
+
 ## v0.1.5 (2026-12-15)
 
 The new position of the tab bar was checked on a phone with a debug build before this release was published; the rest is built and checked by CI.
