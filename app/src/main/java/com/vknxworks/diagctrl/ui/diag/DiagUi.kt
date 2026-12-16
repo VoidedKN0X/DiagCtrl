@@ -126,7 +126,7 @@ fun OutcomeTag(o: Outcome, modifier: Modifier = Modifier) {
     Box(
         modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.16f)).padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
-        Text(stringResource(outcomeLabel(o)).uppercase(), style = CtrlType.Status, color = color, maxLines = 1)
+        Text(stringResource(outcomeLabel(o)).uppercase(), style = CtrlType.Status, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
