@@ -49,18 +49,6 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 If the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/DiagCtrl` in Obtainium by hand.
 
-## Getting started
-
-- **Quick check:** on the Tests tab, tap **Quick check**, allow the permissions, lay the phone on a table and keep the room quiet. Tests that couldn't decide alone (for example a camera looking at the table) end as skipped; tap one to finish it by hand.
-- **Full test:** goes through every test in turn. Each hands-on test explains what to do and asks whether it worked.
-- **One test:** tap it in the list.
-- **Save a report:** tap **Save report**, give it a name, then share it as a PDF from the Reports tab.
-- **Report details:** set your business name, technician and contact line under **Settings > Reports**.
-
-Settings and About are behind your profile picture at the top right of every tab.
-
-**Testing someone else's phone:** install DiagCtrl on it, run the tests, share the PDF to yourself, then tap **Give permissions back** (on the Tests tab or the report) so DiagCtrl hands back its camera, microphone, location and nearby-devices access as soon as you leave it. Best of all, uninstall DiagCtrl afterwards: that removes every report from that phone.
-
 ## Is it safe to install?
 
 - **Open source.** All of DiagCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -99,6 +87,18 @@ No storage, contacts, phone, call log or notification permission.
 
 When you're done testing a phone, **Give permissions back** (Tests tab, or a saved report) hands back camera, microphone, location and nearby-devices access. Android takes them back as soon as you leave DiagCtrl; the next test asks again.
 
+## Getting started
+
+- **Quick check:** on the Tests tab, tap **Quick check**, allow the permissions, lay the phone on a table and keep the room quiet. Tests that couldn't decide alone (for example a camera looking at the table) end as skipped; tap one to finish it by hand.
+- **Full test:** goes through every test in turn. Each hands-on test explains what to do and asks whether it worked.
+- **One test:** tap it in the list.
+- **Save a report:** tap **Save report**, give it a name, then share it as a PDF from the Reports tab.
+- **Report details:** set your business name, technician and contact line under **Settings > Reports**.
+
+Settings and About are behind your profile picture at the top right of every tab.
+
+**Testing someone else's phone:** install DiagCtrl on it, run the tests, share the PDF to yourself, then tap **Give permissions back** (on the Tests tab or the report) so DiagCtrl hands back its camera, microphone, location and nearby-devices access as soon as you leave it. Best of all, uninstall DiagCtrl afterwards: that removes every report from that phone.
+
 ## App lock
 
 Turn it on under **Settings > Privacy and security > App lock** (tap your profile picture at the top right, then **Settings**). It's off until you turn it on.
@@ -122,6 +122,10 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - Wi-Fi and Bluetooth scans only count what they find. GPS only counts satellites. Nothing about networks, devices or your position is stored or shown.
 - A PDF you share is written to DiagCtrl's private cache first, unencrypted, because the other app has to read it. That copy is deleted 10 minutes after you share it, at the next start of DiagCtrl, the next time you share a PDF, and by **Delete all reports** and **Forgot PIN?**, whichever comes first.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/DiagCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## Limits
 
