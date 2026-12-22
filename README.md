@@ -15,17 +15,19 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Works fully offline.** DiagCtrl doesn't have the internet permission and never goes online. Results and reports stay on the phone until you share one
 - **Quick check:** every test that needs nobody runs in a row in about two minutes, with the screen kept on. Lay the phone on a table and wait
 - **Full test:** every test one after the other, then straight to saving the report
-- **22 tests:**
+- **23 tests:**
   - **Screen:** full-screen colours at full brightness for dead pixels, lines, tints and burn-in; a touch grid for dead spots; multi-touch
   - **Sound:** the loudspeaker and the earpiece play a tone that the microphone listens for, so they're checked without anyone listening. Each microphone records that tone, and you can record your voice and hear it back
   - **Cameras:** opens every camera (including the separate lenses of a multi-camera where the phone allows it), checks the picture and shows what each saw; each flash on and off
   - **Sensors:** accelerometer, gyroscope, compass, barometer, proximity and light; fingerprint and face unlock
   - **Buttons and vibration:** volume keys and power; the vibration motor, felt by the accelerometer
   - **Wireless:** Wi-Fi bands, standard and a scan; a Bluetooth scan; NFC with an optional card read; GPS satellites and time to a fix; SIM and mobile signal
-  - **Battery and charging:** health, temperature, voltage, charge cycles (where the phone reports them) and estimated full capacity; charging current and power with a charger plugged in
+  - **Battery and charging:** health, temperature, voltage, charge cycles (where the phone reports them) and estimated full capacity; charging current and power with a charger plugged in; the headphone jack and the USB port: plug in wired headphones (a tone plays in them and you say whether you heard it), a computer or a USB device, and the page shows what the phone notices
   - **Storage and memory:** writes a test file, reads it back and checks every byte; a quick memory check
 - **Device page:** model, Android version and security update, chipset, memory, storage, display, every camera and every sensor
 - **Reports:** save this session's results with a name (a customer, a job number) and a note. Share as a **PDF** or as **text**, or save the PDF to a folder. Your business name, technician and a contact line go on every report if you set them. Saved reports are encrypted on the phone
+- **Compare two reports** side by side, for before and after a repair: what got fixed, what got worse and what stayed the same, test by test
+- **Settings as a file:** export the business name, technician, contact line and privacy switches to a JSON file and import them on another phone. The file never holds the app lock, its PIN or a report
 - **Nothing personal in a report:** only the phone's model and specifications. No serial number, IMEI, account, Wi-Fi network names, Bluetooth devices, location or photos
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (both off until you turn them on)
 - **English, Dutch, French and German**, following your phone's language

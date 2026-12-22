@@ -153,9 +153,16 @@ object AudioProbe {
         )
     }
 
-    /** The loudspeaker plainly reached the microphone. */
+    /**
+     * The loudspeaker plainly reached the microphone: the tone stands out from the noise and is really there. A
+     * recording that is next to digital silence (below [MIN_TONE_DB], a few steps of the 16-bit scale) can show a
+     * "clear" tone by accident of rounding; that is not a tone that was heard.
+     */
     fun heard(loop: Loop, earpiece: Boolean): Boolean =
-        loop.recorded && loop.prominence >= (if (earpiece) 12.0 else 30.0)
+        loop.recorded && loop.toneDb >= MIN_TONE_DB && loop.prominence >= (if (earpiece) 12.0 else 30.0)
+
+    /** The quietest tone level that counts as heard, in dBFS. */
+    const val MIN_TONE_DB = -80.0
 
     fun details(context: Context, loop: Loop): List<Detail> = listOf(
         Detail(context.getString(R.string.v_tone_level), Fmt.db(loop.toneDb) + "FS"),

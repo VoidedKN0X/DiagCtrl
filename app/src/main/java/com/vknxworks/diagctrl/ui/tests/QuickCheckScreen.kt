@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.diagctrl.R
 import com.vknxworks.diagctrl.container
 import com.vknxworks.diagctrl.data.diag.Outcome
+import com.vknxworks.diagctrl.data.diag.TestResult
 import com.vknxworks.diagctrl.data.diag.QuickCheck
 import com.vknxworks.diagctrl.data.diag.TestId
 import com.vknxworks.diagctrl.ui.components.CtrlProgressBar
@@ -99,9 +100,11 @@ fun QuickCheckScreen() {
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        null
+                        // A test that broke off has no verdict: it ends as skipped (the same as on its own page), so
+                        // its row doesn't stay on "Waiting" and it can be opened to finish by hand.
+                        TestResult(id, Outcome.SKIPPED)
                     }
-                    if (r != null) c.session.record(r)
+                    c.session.record(r)
                     doneThisRun = doneThisRun + id
                 }
                 current = null

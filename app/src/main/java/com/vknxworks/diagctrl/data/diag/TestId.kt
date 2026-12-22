@@ -49,6 +49,7 @@ enum class TestId(
     CELLULAR(Category.WIRELESS, R.string.t_cellular, R.string.t_cellular_sum, true),
     BATTERY(Category.POWER, R.string.t_battery, R.string.t_battery_sum, true),
     CHARGING(Category.POWER, R.string.t_charging, R.string.t_charging_sum, false),
+    PORTS(Category.POWER, R.string.t_ports, R.string.t_ports_sum, false),
     STORAGE(Category.STORAGE, R.string.t_storage, R.string.t_storage_sum, true),
     MEMORY(Category.STORAGE, R.string.t_memory, R.string.t_memory_sum, true),
 }

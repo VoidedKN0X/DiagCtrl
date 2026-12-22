@@ -4,6 +4,33 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.2.0 (2026-12-22)
+
+Checked on a phone with a debug build before this release was published: the update from the previous version keeps the saved reports, comparing two reports, exporting settings (the file was read back: no app lock, no PIN) and importing them, also when the phone is turned while the question is open, the port page with the phone connected to a computer, and Tests, Reports, Compare and Settings in four languages, light and dark, with large text and in landscape. Not checked on a phone: the port test with real headphones or with a USB device plugged in, and the fixes for 0 charge cycles and for a silent speaker (unit tests only).
+
+### Added
+- **Headphone and USB port test.** Plug in wired headphones (3.5 mm or USB-C), connect the phone to a computer or plug in a USB device: the page shows what the phone notices. With headphones a tone plays in them and you say whether you heard it; a computer or USB device the phone recognises proves the port's data pins by itself. It's the 23rd test, under Battery and charging, and part of the full test.
+- **Compare two reports.** Open a saved report and tap **Compare with another report**: every test shows its result before and after, with what got fixed, what got worse and what stayed the same counted at the top. It warns when the two reports look like they are from different phones.
+- **Export and import settings.** Settings › Export and import saves the business name, technician, contact line and privacy switches as a JSON file in a place you pick, and reads them back on another phone. The file never holds the app lock, its PIN or a report; the question stays open when the phone is turned, and importing can turn Hide in screenshots and Hide in recent apps on but never off, and never touches the app lock.
+- **Tap the tab you're on to go back to the top** of Tests, Reports or Device (the side rail in landscape does the same).
+
+### Changed
+- **The blur behind the tab bar costs far less.** The bar draws its own copy of what is behind it, only when that changes. It looks the same.
+- **The glowing ring on Tests** no longer needs a blur in every frame, and stays round in landscape.
+
+### Fixed
+- **"0 charge cycles" on phones that don't count them.** Android reports 0 when the battery has no cycle counter; the Battery test and the Device page now say "Not available" instead of showing a count nobody measured.
+- **A speaker or earpiece test can no longer pass on silence.** A recording next to digital silence could show a "clear" tone by accident of rounding; the tone must now really be there.
+- **A quick check test that broke off** ends as skipped (as on its own page) instead of staying on "Waiting", and can be opened to finish by hand.
+- **Long values on the Device page** (a build number, memory sizes in large text) wrap within their half of the row instead of squeezing the name beside them to one letter.
+- **Turning the phone no longer resets the page you're on.** On phones wide enough for the side rail in landscape, turning the phone went back to the Tests tab and lost the scroll position.
+- **Landscape:** the labels in the side rail keep a margin and never run into the edge.
+- **Landscape with large text:** the tabs in the side rail scroll when they don't all fit, instead of being squeezed into each other.
+
+### Security and privacy
+- **The keyboard is asked not to learn** from what you type in DiagCtrl (report names, notes, your business details).
+- **Releases are signed with APK Signature Scheme v3** as well as v2 (same key, so it installs as a normal update), and every build now checks the app's permission list, its libraries against known vulnerabilities, and that the app writes nothing to the system log.
+
 ## v0.1.6 (2026-12-16)
 
 Checked on phones with a debug build before this release was published: the tests list, the storage, memory and battery tests, reports, the device page, Back, the app being closed by Android in the background, large text and display size, landscape, light theme and every language. The camera, microphone, sound, Wi-Fi, Bluetooth, NFC, GPS and fingerprint tests were not run for this release.

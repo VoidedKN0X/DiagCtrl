@@ -82,6 +82,8 @@ fun SettingsScreen() {
             ReportGroup(settings) { t -> set(t) }
 
             PrivacyAndSecurityGroup(settings)
+
+            BackupGroup()
         }
     }
 }

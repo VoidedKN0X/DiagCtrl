@@ -127,6 +127,7 @@ fun TestScreen(test: String, guided: Boolean) {
                 TestId.CELLULAR -> AutoTest(host, emptyList(), null) { WirelessProbe.cellular(it) }
                 TestId.BATTERY -> AutoTest(host, emptyList(), null) { PowerProbe.battery(it) }
                 TestId.CHARGING -> ChargingTest(host)
+                TestId.PORTS -> PortsTest(host)
                 TestId.STORAGE -> StorageTest(host)
                 TestId.MEMORY -> AutoTest(host, emptyList(), null) { MemoryProbe.run(it) }
             }

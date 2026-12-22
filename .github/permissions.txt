@@ -1,0 +1,16 @@
+# The permissions DiagCtrl's release APK asks for (checked in CI by .github/scripts/check-permissions.sh).
+# A change here needs a line in the README's permissions section too.
+android.permission.ACCESS_COARSE_LOCATION  # approximate location for the features you turn on
+android.permission.ACCESS_FINE_LOCATION  # location features you turn on (and Wi-Fi/Bluetooth scans that Android ties to it)
+android.permission.ACCESS_WIFI_STATE  # reading the Wi-Fi state for local connections
+android.permission.BLUETOOTH_CONNECT  # connecting to your Bluetooth devices
+android.permission.BLUETOOTH_SCAN  # finding your Bluetooth devices
+android.permission.CAMERA  # scanning QR codes / taking pictures in the app
+android.permission.CHANGE_WIFI_STATE  # Wi-Fi control the app offers
+android.permission.HIDE_OVERLAY_WINDOWS  # no floating windows of other apps over the lock and PIN screens
+android.permission.MODIFY_AUDIO_SETTINGS  # switching the audio route and volume for what the app plays
+android.permission.NEARBY_WIFI_DEVICES  # finding devices on the local network
+android.permission.NFC  # reading NFC for the features that use it
+android.permission.RECORD_AUDIO  # recording sound when you ask for it
+android.permission.USE_BIOMETRIC  # fingerprint unlock of the app lock
+android.permission.VIBRATE  # haptic feedback and vibrating alerts

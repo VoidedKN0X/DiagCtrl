@@ -1,5 +1,9 @@
 package com.vknxworks.diagctrl.ui.tests
 
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import com.vknxworks.diagctrl.data.diag.PortState
+import com.vknxworks.diagctrl.data.diag.PortProbe
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -347,5 +351,53 @@ fun ChargingTest(host: TestHost) {
             result = null
             round++
         })
+    }
+}
+
+/**
+ * Plug wired headphones, a computer or a USB device into the phone: the page shows what the phone notices. With
+ * headphones a tone plays in them and you say whether you heard it; a computer or USB device the phone recognises
+ * proves the port's data pins by itself.
+ */
+@Composable
+fun PortsTest(host: TestHost) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var now by remember { mutableStateOf(PortState()) }
+    var seen by remember { mutableStateOf(PortState()) }
+    var playing by remember { mutableStateOf(false) }
+    var played by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            val p = PortProbe.read(context)
+            now = p
+            seen += p
+            delay(1_000)
+        }
+    }
+    if (!seen.anything) Running(stringResource(R.string.port_waiting))
+    DetailGroup(null, PortProbe.details(context, now, heard = null))
+    if (now.audio.isNotEmpty()) {
+        WidePrimary(stringResource(R.string.port_play), enabled = !playing, onClick = {
+            playing = true
+            scope.launch {
+                runCatching { PortProbe.playOnWired(context) }
+                playing = false
+                played = true
+            }
+        })
+    }
+    when {
+        // Headphones were plugged in: the ear decides, once the tone has played.
+        seen.audio.isNotEmpty() -> if (played) {
+            Explain(stringResource(R.string.port_ask_heard))
+            JudgeButtons(
+                onPass = { host.finish(PortProbe.result(context, seen, heard = true)) },
+                onFail = { host.finish(PortProbe.result(context, seen, heard = false)) },
+                passLabel = stringResource(R.string.port_tone_heard), failLabel = stringResource(R.string.port_tone_not_heard),
+            )
+        }
+        seen.data -> WidePrimary(stringResource(if (host.guided) R.string.next else R.string.save_result), { host.finish(PortProbe.result(context, seen, heard = null)) })
+        else -> WideSecondary(stringResource(R.string.port_nothing_happens), { host.finish(PortProbe.result(context, seen, heard = false)) })
     }
 }

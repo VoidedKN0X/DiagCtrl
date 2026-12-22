@@ -1,4 +1,5 @@
 package com.vknxworks.diagctrl.ui.nav
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.displayCutout
@@ -110,12 +111,18 @@ private fun MainScaffold() {
     val selectedIndex = topDestinations.indexOfFirst { top -> dest?.hierarchy?.any { it.hasRoute(top.route::class) } == true }
 
     fun selectTab(i: Int) {
+        // The tab that's already showing: back to the top of its page.
+        if (i == selectedIndex) { TabReselect.fire(topDestinations[i].route); return }
         navController.navigate(topDestinations[i].route) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
             restoreState = true
         }
     }
+
+    // One navigation host that moves between the phone layout and the side-rail layout: turning the phone (wide
+    // enough for the rail when sideways) keeps every page as it was (open tab, scroll position, typed text).
+    val host = remember(navController) { androidx.compose.runtime.movableContentOf { AppNavHost(navController) } }
 
     CompositionLocalProvider(LocalNavigator provides navigator) {
         BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pulseGlow(LocalCtrlColors.current.isDark).windowInsetsPadding(sideInsets())) {
@@ -126,31 +133,37 @@ private fun MainScaffold() {
                         containerColor = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.fillMaxHeight().statusBarsPadding(),
                     ) {
-                        Spacer(Modifier.weight(1f))
-                        topDestinations.forEachIndexed { i, dest ->
-                            val top = dest.item()
-                            val selected = i == selectedIndex
-                            NavigationRailItem(
-                                selected = selected,
-                                onClick = { selectTab(i) },
-                                icon = { Icon(if (selected) top.selectedIcon else top.icon, contentDescription = top.label) },
-                                label = { Text(top.label) },
-                                colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = CtrlColors.OnAccent,
-                                    selectedTextColor = CtrlColors.Text,
-                                    indicatorColor = CtrlColors.Accent,
-                                    unselectedIconColor = CtrlColors.Muted,
-                                    unselectedTextColor = CtrlColors.Muted,
-                                ),
-                            )
+                        // Centred while they fit; in a low window with large text they scroll instead of being squeezed
+                        // into each other.
+                        androidx.compose.foundation.layout.Column(
+                            Modifier.fillMaxHeight().verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            topDestinations.forEachIndexed { i, dest ->
+                                val top = dest.item()
+                                val selected = i == selectedIndex
+                                NavigationRailItem(
+                                    selected = selected,
+                                    onClick = { selectTab(i) },
+                                    icon = { Icon(if (selected) top.selectedIcon else top.icon, contentDescription = top.label) },
+                                    label = { Text(top.label, Modifier.padding(horizontal = 8.dp), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                                    colors = NavigationRailItemDefaults.colors(
+                                        selectedIconColor = CtrlColors.OnAccent,
+                                        selectedTextColor = CtrlColors.Text,
+                                        indicatorColor = CtrlColors.Accent,
+                                        unselectedIconColor = CtrlColors.Muted,
+                                        unselectedTextColor = CtrlColors.Muted,
+                                    ),
+                                )
+                            }
                         }
-                        Spacer(Modifier.weight(1f))
                     }
-                    Box(Modifier.weight(1f).fillMaxHeight().navigationBarsPadding()) { AppNavHost(navController) }
+                    Box(Modifier.weight(1f).fillMaxHeight().navigationBarsPadding()) { host() }
                 }
             } else {
                 PhoneLayout(
-                    navController = navController,
+                    host = host,
                     showTabs = selectedIndex >= 0,
                     selectedIndex = selectedIndex,
                     onSelect = ::selectTab,
@@ -168,7 +181,7 @@ private fun MainScaffold() {
  */
 @Composable
 private fun PhoneLayout(
-    navController: NavHostController,
+    host: @Composable () -> Unit,
     showTabs: Boolean,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
@@ -178,7 +191,7 @@ private fun PhoneLayout(
 
     CompositionLocalProvider(LocalBottomClearance provides if (showTabs) overlayHeight else 0.dp) {
         Box(Modifier.fillMaxSize()) {
-            AppNavHost(navController)
+            host()
             AnimatedVisibility(
                 visible = showTabs,
                 enter = fadeIn() + slideInVertically { it / 2 },
@@ -216,6 +229,7 @@ private fun AppNavHost(navController: NavHostController) {
         composable<TestRoute> { val r = it.toRoute<TestRoute>(); TestScreen(r.test, r.guided) }
         composable<SaveReportRoute> { SaveReportScreen() }
         composable<ReportRoute> { ReportScreen(it.toRoute<ReportRoute>().id) }
+        composable<CompareRoute> { com.vknxworks.diagctrl.ui.reports.CompareScreen(it.toRoute<CompareRoute>().id) }
     }
 }
 

@@ -1,5 +1,8 @@
 package com.vknxworks.diagctrl.ui.reports
 
+import androidx.compose.material.icons.outlined.CompareArrows
+import com.vknxworks.diagctrl.ui.nav.ScrollToTopOnReselect
+import com.vknxworks.diagctrl.ui.nav.ReportsRoute
 import android.content.ClipData
 import android.content.Intent
 import android.widget.Toast
@@ -80,7 +83,9 @@ fun ReportsScreen() {
     val nav = LocalNavigator.current
     val reports by c.reports.reports.collectAsStateWithLifecycle()
     val aside by c.reports.setAside.collectAsStateWithLifecycle()
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().bottomClearance()) {
+    val page = rememberScrollState()
+    ScrollToTopOnReselect(ReportsRoute, page)
+    Column(Modifier.fillMaxSize().verticalScroll(page).statusBarsPadding().bottomClearance()) {
         TabTitle(stringResource(R.string.tab_reports))
         if (aside) Explain(stringResource(R.string.reports_aside))
         if (reports.isEmpty()) {
@@ -249,6 +254,9 @@ fun ReportScreen(id: Long) {
                     savePdf.launch(ReportExport.fileName(report, "pdf"))
                 })
                 GroupRow(stringResource(R.string.share_text), stringResource(R.string.share_text_sub), icon = Icons.AutoMirrored.Outlined.ShortText, onClick = ::shareText)
+                if (reports.size > 1) {
+                    GroupRow(stringResource(R.string.compare_row), stringResource(R.string.compare_row_sub), icon = Icons.Outlined.CompareArrows, showChevron = true, onClick = { nav.navigate(com.vknxworks.diagctrl.ui.nav.CompareRoute(report.id)) })
+                }
             }
             // After saving the report the job on this phone is usually done: offer to hand the test access back.
             com.vknxworks.diagctrl.ui.tests.GivePermissionsBackGroup()

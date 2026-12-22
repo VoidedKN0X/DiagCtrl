@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -42,6 +43,7 @@ import androidx.compose.material.icons.outlined.Sd
 import androidx.compose.material.icons.outlined.SensorsOff
 import androidx.compose.material.icons.outlined.SmartButton
 import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.outlined.Usb
 import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Wifi
@@ -97,6 +99,7 @@ fun TestId.icon(): ImageVector = when (this) {
     TestId.CELLULAR -> Icons.Outlined.CellTower
     TestId.BATTERY -> Icons.Outlined.Battery5Bar
     TestId.CHARGING -> Icons.Outlined.BatteryChargingFull
+    TestId.PORTS -> Icons.Outlined.Usb
     TestId.STORAGE -> Icons.Outlined.Sd
     TestId.MEMORY -> Icons.Outlined.Memory
 }
@@ -141,7 +144,15 @@ fun DetailGroup(title: String?, details: List<Detail>, footer: String? = null) {
 
 @Composable
 private fun DetailValue(v: String) {
-    Text(v, style = CtrlType.Data, color = CtrlColors.Text, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp))
+    // A long value (a build number, "4 GB (3.8 GB usable)" in large text) wraps within about half of the
+    // row instead of taking it all: the row lays the value out first, and the name beside it was left with a
+    // letter's width, or none.
+    val most = ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 72) * 0.5f).dp
+    Text(
+        v, style = CtrlType.Data, color = CtrlColors.Text, maxLines = 5, overflow = TextOverflow.Ellipsis,
+        textAlign = androidx.compose.ui.text.style.TextAlign.End,
+        modifier = Modifier.padding(start = 8.dp).widthIn(max = most),
+    )
 }
 
 /** Plain explanation text under a test's title. */

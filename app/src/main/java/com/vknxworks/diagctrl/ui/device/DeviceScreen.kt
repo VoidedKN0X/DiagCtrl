@@ -1,5 +1,7 @@
 package com.vknxworks.diagctrl.ui.device
 
+import com.vknxworks.diagctrl.ui.nav.ScrollToTopOnReselect
+import com.vknxworks.diagctrl.ui.nav.DeviceRoute
 import android.hardware.Sensor
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,10 +62,12 @@ fun DeviceScreen() {
         p.tempC?.let { Detail(context.getString(R.string.v_temperature), Fmt.celsius(it)) },
         p.volts?.let { Detail(context.getString(R.string.v_voltage), Fmt.volts(it)) },
         p.currentMa?.let { Detail(context.getString(if (p.charging) R.string.v_current_in else R.string.v_current_out), Fmt.milliamps(it)) },
-        p.cycles?.let { Detail(context.getString(R.string.v_cycles), Fmt.int(it)) },
+        PowerProbe.cyclesDetail(context, p),
         Detail(context.getString(R.string.v_source), PowerProbe.sourceLabel(context, p.plugged)),
     )
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().bottomClearance()) {
+    val page = rememberScrollState()
+    ScrollToTopOnReselect(DeviceRoute, page)
+    Column(Modifier.fillMaxSize().verticalScroll(page).statusBarsPadding().bottomClearance()) {
         TabTitle(DeviceInfo.name(), label = stringResource(R.string.tab_device))
         DetailGroup(stringResource(R.string.device_about), info)
         DetailGroup(stringResource(R.string.device_battery), battery)

@@ -19,6 +19,7 @@ data class PowerState(
     /** Current flowing in or out, in mA (always positive; [charging] says which way). */
     val currentMa: Double?,
     val chargeCounterMah: Double?,
+    /** Charge cycles, or null when the phone doesn't report them (see [PowerProbe.reportedCycles]). */
     val cycles: Int?,
     val technology: String?,
 ) {
@@ -49,10 +50,22 @@ object PowerProbe {
             status = i.getIntExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_UNKNOWN),
             currentMa = ma,
             chargeCounterMah = counter?.let { it / 1000.0 },
-            cycles = cycles.takeIf { it >= 0 },
+            cycles = reportedCycles(cycles),
             technology = i.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY)?.takeIf { it.isNotBlank() },
         )
     }
+
+    /**
+     * The charge cycle count Android hands out, or null when it isn't a real reading. Android (14+) fills this in
+     * from the battery driver and puts 0 there when the driver has no cycle counter, and older versions leave it
+     * out altogether; a battery that has really seen no cycle yet can't be told apart from that. So 0 isn't shown as
+     * a count ("0 charge cycles" on a years-old phone): the row says the figure isn't available instead.
+     */
+    fun reportedCycles(raw: Int): Int? = raw.takeIf { it > 0 }
+
+    /** The charge cycles row: the count, or "Not available". */
+    fun cyclesDetail(context: Context, p: PowerState): Detail =
+        Detail(context.getString(R.string.v_cycles), p.cycles?.let { Fmt.int(it) } ?: context.getString(R.string.v_not_available))
 
     fun healthLabel(context: Context, health: Int): String = context.getString(
         when (health) {
@@ -90,7 +103,7 @@ object PowerProbe {
         d += Detail(s(R.string.v_health), healthLabel(context, p.health))
         p.tempC?.let { d += Detail(s(R.string.v_temperature), Fmt.celsius(it)) }
         p.volts?.let { d += Detail(s(R.string.v_voltage), Fmt.volts(it)) }
-        p.cycles?.let { d += Detail(s(R.string.v_cycles), Fmt.int(it)) }
+        d += cyclesDetail(context, p)
         val level = p.level
         val counter = p.chargeCounterMah
         // Only from a reasonably full battery: near empty, small errors in either figure blow up the estimate.

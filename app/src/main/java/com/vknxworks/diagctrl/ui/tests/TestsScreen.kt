@@ -1,5 +1,7 @@
 package com.vknxworks.diagctrl.ui.tests
 
+import com.vknxworks.diagctrl.ui.nav.ScrollToTopOnReselect
+import com.vknxworks.diagctrl.ui.nav.TestsRoute
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -84,7 +86,9 @@ fun TestsScreen() {
     }
     val eggText = stringResource(R.string.egg_ring)
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().bottomClearance()) {
+    val page = rememberScrollState()
+    ScrollToTopOnReselect(TestsRoute, page)
+    Column(Modifier.fillMaxSize().verticalScroll(page).statusBarsPadding().bottomClearance()) {
         TabTitle(stringResource(R.string.tab_tests))
         Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
             CtrlHeroRing(

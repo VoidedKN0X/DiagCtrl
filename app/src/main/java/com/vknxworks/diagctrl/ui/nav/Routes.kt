@@ -20,3 +20,5 @@ import kotlinx.serialization.Serializable
 // Saving this session as a report, and one saved report.
 @Serializable data object SaveReportRoute
 @Serializable data class ReportRoute(val id: Long)
+// A report next to another one (picked on that page).
+@Serializable data class CompareRoute(val id: Long)
