@@ -10,6 +10,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/VoidedKN0X/DiagCtrl"><img src=".github/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a> <a href="https://voidedkn0x.github.io/CtrlF-Droid/"><img src=".github/assets/badge_ctrlf-droid.png" alt="Get it from our F-Droid repo" height="80"></a>
 
+## Screenshots
+
+<p>
+<img src=".github/assets/screenshots/1-tests.png" width="200" alt="Tests">
+<img src=".github/assets/screenshots/2-report.png" width="200" alt="Report">
+<img src=".github/assets/screenshots/3-compare-reports.png" width="200" alt="Compare reports">
+<img src=".github/assets/screenshots/4-device.png" width="200" alt="Device">
+</p>
+
 ## Features
 
 - **Works fully offline.** DiagCtrl doesn't have the internet permission and never goes online. Results and reports stay on the phone until you share one
