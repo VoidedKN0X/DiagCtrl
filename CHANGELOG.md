@@ -4,6 +4,14 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.2.1 (2026-12-23)
+
+Seen on a Galaxy S9 with the code of this version, in English: the update from 0.2.0 with a saved report and its note kept and the PIN still working, also at the second start; the report's note in the list; the reset with both questions, after which nothing was left; and a reset that was cut off, finished at the next start. Not tried: a phone with its own screen lock (you then confirm with that first), and the other languages on the phone.
+
+### Changed
+- **"Forgot PIN?" erases everything DiagCtrl keeps on the phone:** your saved reports, this session's results and settings. Until now the reports were deleted in the background, so an app closed at that moment could leave them behind without a lock. The page lists what goes and asks twice. The reset is written down first, and one that was cut off is finished at the next start.
+- **Saved reports are easier to tell apart:** in the list, and when you compare two, the first line of a report's note stands before its date.
+
 ## v0.2.0 (2026-12-22)
 
 Checked on a phone with a debug build before this release was published: the update from the previous version keeps the saved reports, comparing two reports, exporting settings (the file was read back: no app lock, no PIN) and importing them, also when the phone is turned while the question is open, the port page with the phone connected to a computer, and Tests, Reports, Compare and Settings in four languages, light and dark, with large text and in landscape. Not checked on a phone: the port test with real headphones or with a USB device plugged in, and the fixes for 0 charge cycles and for a silent speaker (unit tests only).
