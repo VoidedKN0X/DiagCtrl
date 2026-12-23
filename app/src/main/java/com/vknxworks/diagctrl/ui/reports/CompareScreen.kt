@@ -53,7 +53,7 @@ fun CompareScreen(id: Long) {
                     reports.filter { it.id != id }.forEach { r ->
                         GroupRow(
                             r.title,
-                            ReportExport.date(r.createdAt) + " · " + ReportExport.counts(context, r),
+                            reportLine(r) + " · " + ReportExport.counts(context, r),
                             icon = Icons.Outlined.Description,
                             showChevron = true,
                             onClick = { otherId = r.id },
@@ -65,8 +65,8 @@ fun CompareScreen(id: Long) {
             val (before, after) = ReportCompare.inOrder(mine, other)
             val rows = ReportCompare.rows(before, after)
             Explain(
-                stringResource(R.string.compare_before, before.title, ReportExport.date(before.createdAt)) + "\n" +
-                    stringResource(R.string.compare_after, after.title, ReportExport.date(after.createdAt)),
+                stringResource(R.string.compare_before, before.title, reportLine(before)) + "\n" +
+                    stringResource(R.string.compare_after, after.title, reportLine(after)),
             )
             if (!ReportCompare.samePhone(before, after)) Explain(stringResource(R.string.compare_other_phone))
             Explain(

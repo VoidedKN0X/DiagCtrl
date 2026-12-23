@@ -102,7 +102,7 @@ fun ReportsScreen() {
                 reports.forEach { r ->
                     GroupRow(
                         r.title,
-                        ReportExport.date(r.createdAt) + " · " + stringResource(R.string.report_short_counts, r.passed, r.failed),
+                        reportLine(r) + " · " + stringResource(R.string.report_short_counts, r.passed, r.failed),
                         icon = Icons.Outlined.Description,
                         iconTint = if (r.failed > 0) CtrlColors.Error else PassColor,
                         showChevron = true,
@@ -112,6 +112,12 @@ fun ReportsScreen() {
             }
         }
     }
+}
+
+/** What tells two reports of one phone apart: the note's first line ("Before the repair"), if there is one, and the date. */
+internal fun reportLine(r: Report): String {
+    val note = r.note?.lineSequence()?.map { it.trim() }?.firstOrNull { it.isNotEmpty() }?.let { if (it.length > 60) it.take(59).trimEnd() + "…" else it }
+    return listOfNotNull(note, ReportExport.date(r.createdAt)).joinToString(" · ")
 }
 
 /** Saving this session's results as a report: what it's for, and a note. */
