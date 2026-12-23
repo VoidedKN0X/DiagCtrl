@@ -23,7 +23,7 @@ Checked on a phone with a debug build before this release was published: the upd
 - **Tap the tab you're on to go back to the top** of Tests, Reports or Device (the side rail in landscape does the same).
 
 ### Changed
-- **The blur behind the tab bar costs far less.** The bar draws its own copy of what is behind it, only when that changes. It looks the same.
+- **The blur behind the tab bar** is the app's own code now, drawn only when what's behind it changes, instead of a library's. It looks the same.
 - **The glowing ring on Tests** no longer needs a blur in every frame, and stays round in landscape.
 
 ### Fixed
