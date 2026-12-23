@@ -5,6 +5,7 @@ import com.vknxworks.diagctrl.data.ReportRepository
 import com.vknxworks.diagctrl.data.crypto.DataKeyStore
 import com.vknxworks.diagctrl.data.crypto.KeystoreWrapper
 import com.vknxworks.diagctrl.data.diag.DiagSession
+import com.vknxworks.diagctrl.data.lock.LockReset
 import com.vknxworks.diagctrl.data.lock.LockVault
 import com.vknxworks.diagctrl.data.report.SharedPdfCache
 import com.vknxworks.diagctrl.data.settings.AppSettings
@@ -70,16 +71,23 @@ class AppContainer(val context: Context) {
     }
 
     /**
-     * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so the saved
-     * reports, this session's results and every setting are deleted and the lock turned off.
+     * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so everything the app
+     * keeps in its own storage is erased with it (Android does that in one go and closes the app). Nothing outside
+     * that storage is touched.
+     * It is written down before anything goes and finished at the next start when it is cut off ([LockReset]).
      */
-    suspend fun forgetEverything() {
-        reports.clear()
-        withContext(Dispatchers.IO) { runCatching { sharedPdfs.clear() } }
-        session.clear()
-        settings.update { AppSettings() }
-        vault.disable()
-        AppLock.markUnlocked()
+    fun resetLock() {
+        appScope.launch { runReset() }
+    }
+
+    /** At the start, before anything is shown: finishes a reset that was cut off. */
+    fun finishReset() {
+        if (vault.unfinishedReset != null) appScope.launch { runReset() }
+    }
+
+    private suspend fun runReset() {
+        val ok = LockReset.run(vault, LockReset.ERASE, eraseAll = { LockReset.eraseApp(context) }) { error("DiagCtrl erases everything") }
+        if (!ok) LockReset.tellFailed(context)
     }
 
     fun onLocked() {

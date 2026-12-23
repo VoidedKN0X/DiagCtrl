@@ -43,7 +43,11 @@
     <string name="lock_reset_prompt_title">App-Sperre von DiagCtrl zurücksetzen</string>
     <string name="lock_reset_prompt_subtitle">Bestätige mit der Displaysperre deines Smartphones, dass du es bist</string>
     <string name="lock_reset_prompt_failed">Displaysperre konnte nicht angezeigt werden</string>
-    <string name="lock_forgot_confirm">Alles löschen und zurücksetzen</string>
+    <string name="lock_forgot_confirm">Alles löschen</string>
+    <string name="lock_erase_continue">Weiter</string>
+    <string name="lock_erase_sure_title">Endgültig löschen?</string>
+    <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. DiagCtrl schließt sich und startet wie frisch installiert.</string>
+    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von DiagCtrl in den Android-Einstellungen.</string>
     <string name="lock_choose_pin">App-PIN wählen</string>
     <string name="lock_change_pin">App-PIN ändern</string>
     <string name="lock_change_intro">Mindestens %1$d Ziffern, anders als die PIN deines Smartphones.</string>
@@ -86,8 +90,8 @@
     <string name="settings_subtitle">Berichtsangaben, Aussehen und Datenschutz</string>
     <string name="app_lock_subtitle">Beim Öffnen von DiagCtrl eine App-PIN (und optional deinen Fingerabdruck) verlangen, damit niemand sonst deine Berichte sieht</string>
     <string name="lock_prompt_subtitle">Deine Testberichte</string>
-    <string name="lock_forgot_body">Die PIN kann nicht wiederhergestellt werden. DiagCtrl löscht deine gespeicherten Berichte, die Ergebnisse dieser Sitzung und alle Einstellungen auf diesem Telefon und schaltet die App-Sperre aus.</string>
-    <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Telefons. Vergisst du sie, kommst du nur wieder hinein, indem du deine Berichte und Einstellungen löschst und neu beginnst.</string>
+    <string name="lock_forgot_body">Die PIN lässt sich nicht wiederherstellen. Die App-Sperre kann nur zusammen mit allem verschwinden, was sie schützt. Auf diesem Handy löscht DiagCtrl:\n\n• deine gespeicherten Berichte\n• die Ergebnisse dieser Sitzung\n• die übrigen Einstellungen von DiagCtrl\n\nPDFs, die du selbst gespeichert oder geteilt hast, bleiben, wo sie sind. DiagCtrl schließt sich danach; öffne es erneut, um neu anzufangen.</string>
+    <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Telefons. Wenn du sie vergisst, muss alles gelöscht werden, was DiagCtrl auf diesem Handy speichert.</string>
     <string name="cat_power">Akku und Laden</string>
     <string name="tab_tests">Tests</string>
     <string name="tab_reports">Berichte</string>

@@ -43,7 +43,11 @@
     <string name="lock_reset_prompt_title">Réinitialiser le verrouillage de DiagCtrl</string>
     <string name="lock_reset_prompt_subtitle">Utilisez le verrouillage d\'écran de votre téléphone pour confirmer votre identité</string>
     <string name="lock_reset_prompt_failed">Impossible d\'afficher le verrouillage d\'écran</string>
-    <string name="lock_forgot_confirm">Tout supprimer et réinitialiser</string>
+    <string name="lock_forgot_confirm">Tout effacer</string>
+    <string name="lock_erase_continue">Continuer</string>
+    <string name="lock_erase_sure_title">Effacer définitivement ?</string>
+    <string name="lock_erase_sure_body">C\'est irréversible. DiagCtrl se ferme et redémarre comme après l\'installation.</string>
+    <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de DiagCtrl dans les paramètres Android.</string>
     <string name="lock_choose_pin">Choisissez un code PIN pour l\'application</string>
     <string name="lock_change_pin">Modifier le code PIN de l\'application</string>
     <string name="lock_change_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone.</string>
@@ -86,8 +90,8 @@
     <string name="settings_subtitle">Infos du rapport, apparence et confidentialité</string>
     <string name="app_lock_subtitle">Demander un code PIN de l\'app (et si vous voulez votre empreinte) à l\'ouverture de DiagCtrl, pour que personne d\'autre ne voie vos rapports</string>
     <string name="lock_prompt_subtitle">Vos rapports de test</string>
-    <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. DiagCtrl supprimera vos rapports enregistrés, les résultats de cette session et tous les réglages sur ce téléphone, puis désactivera le verrouillage.</string>
-    <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone. Si vous l\'oubliez, la seule façon de revenir est de supprimer vos rapports et réglages et de recommencer.</string>
+    <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. Le verrouillage de l\'app ne peut disparaître qu\'avec tout ce qu\'il protège. Sur ce téléphone, DiagCtrl efface :\n\n• vos rapports enregistrés\n• les résultats de cette session\n• les autres réglages de DiagCtrl\n\nLes PDF que vous avez vous-même enregistrés ou partagés restent où ils sont. DiagCtrl se ferme ensuite ; rouvrez-la pour recommencer.</string>
+    <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone. Si vous l\'oubliez, tout ce que DiagCtrl conserve sur ce téléphone devra être effacé.</string>
     <string name="cat_power">Batterie et charge</string>
     <string name="tab_tests">Tests</string>
     <string name="tab_reports">Rapports</string>

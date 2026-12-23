@@ -43,7 +43,11 @@
     <string name="lock_reset_prompt_title">Reset DiagCtrl\'s app lock</string>
     <string name="lock_reset_prompt_subtitle">Use your phone\'s screen lock to confirm it\'s you</string>
     <string name="lock_reset_prompt_failed">Couldn\'t show the screen lock prompt</string>
-    <string name="lock_forgot_confirm">Delete everything and reset</string>
+    <string name="lock_forgot_confirm">Erase everything</string>
+    <string name="lock_erase_continue">Continue</string>
+    <string name="lock_erase_sure_title">Erase it for good?</string>
+    <string name="lock_erase_sure_body">This can\'t be undone. DiagCtrl closes and starts as if it was just installed.</string>
+    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear DiagCtrl\'s storage in Android\'s settings.</string>
     <string name="lock_choose_pin">Choose an app PIN</string>
     <string name="lock_change_pin">Change app PIN</string>
     <string name="lock_change_intro">At least %1$d digits, different from your phone\'s PIN.</string>
@@ -86,8 +90,8 @@
     <string name="settings_subtitle">Report details, appearance and privacy</string>
     <string name="app_lock_subtitle">Ask for an app PIN (and optionally your fingerprint) when opening DiagCtrl, so nobody else can see your reports</string>
     <string name="lock_prompt_subtitle">Your test reports</string>
-    <string name="lock_forgot_body">The PIN can\'t be recovered. DiagCtrl will delete your saved reports, this session\'s results and every setting on this phone and turn the app lock off.</string>
-    <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, the only way back in is to delete your reports and settings and start again.</string>
+    <string name="lock_forgot_body">The PIN can\'t be recovered. The app lock can only go together with everything it protects. On this phone, DiagCtrl erases:\n\n• your saved reports\n• this session\'s results\n• DiagCtrl\'s other settings\n\nPDFs you saved or shared yourself stay where you put them. DiagCtrl closes when it\'s done; open it again to start over.</string>
+    <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, everything DiagCtrl keeps on this phone has to be erased.</string>
     <string name="cat_power">Battery and charging</string>
     <string name="tab_tests">Tests</string>
     <string name="tab_reports">Reports</string>

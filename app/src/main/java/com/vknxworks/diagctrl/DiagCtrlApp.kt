@@ -13,6 +13,7 @@ class DiagCtrlApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        container.finishReset()
         // A shared report PDF from an earlier run is never left in the cache past the next start.
         container.clearSharedPdfs()
         // The app lock: locks after the chosen time away ("Lock again").
