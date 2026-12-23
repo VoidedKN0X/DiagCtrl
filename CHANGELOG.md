@@ -4,6 +4,14 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.2.2 (2026-12-23)
+
+Checked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.2.1 with the app lock on, and the proximity and light test, watched in the phone's own sensor log: in 0.2.1 both sensors stayed on after you left the app; in this version they go off when you leave and on again when you come back.
+
+### Fixed
+- **The proximity and light sensors stop when you leave DiagCtrl** with their test open.
+- **The connector test and the Device page** only refresh while they're on screen.
+
 ## v0.2.1 (2026-12-23)
 
 Seen on a Galaxy S9 with the code of this version, in English: the update from 0.2.0 with a saved report and its note kept and the PIN still working, also at the second start; the report's note in the list; the reset with both questions, after which nothing was left; and a reset that was cut off, finished at the next start. Not tried: a phone with its own screen lock (you then confirm with that first), and the other languages on the phone.

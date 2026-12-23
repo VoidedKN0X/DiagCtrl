@@ -1,5 +1,8 @@
 package com.vknxworks.diagctrl.ui.tests
 
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.flowWithLifecycle
+import com.vknxworks.diagctrl.ui.common.rememberOnScreen
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import com.vknxworks.diagctrl.data.diag.PortState
@@ -92,6 +95,8 @@ fun ProximityTest(host: TestHost) {
         LaunchedEffect(Unit) { host.finish(TestResult(host.id, Outcome.NOT_PRESENT)) }
         return
     }
+    // The sensors only run while the test is on screen.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     var near by remember { mutableStateOf<Boolean?>(null) }
     var sawNear by remember { mutableStateOf(false) }
     var sawFarAgain by remember { mutableStateOf(false) }
@@ -101,7 +106,7 @@ fun ProximityTest(host: TestHost) {
     var finished by remember { mutableStateOf(false) }
     if (prox != null) {
         LaunchedEffect(prox) {
-            SensorProbe.stream(sm, prox).collect { v ->
+            SensorProbe.stream(sm, prox).flowWithLifecycle(lifecycle).collect { v ->
                 val isNear = v[0] < prox.maximumRange && v[0] < 5f
                 near = isNear
                 if (isNear) sawNear = true else if (sawNear) sawFarAgain = true
@@ -110,7 +115,7 @@ fun ProximityTest(host: TestHost) {
     }
     if (light != null) {
         LaunchedEffect(light) {
-            SensorProbe.stream(sm, light).collect { v ->
+            SensorProbe.stream(sm, light).flowWithLifecycle(lifecycle).collect { v ->
                 lux = v[0]
                 if (v[0] < minLux) minLux = v[0]
                 if (v[0] > maxLux) maxLux = v[0]
@@ -367,12 +372,14 @@ fun PortsTest(host: TestHost) {
     var seen by remember { mutableStateOf(PortState()) }
     var playing by remember { mutableStateOf(false) }
     var played by remember { mutableStateOf(false) }
+    val onScreen = rememberOnScreen()
     LaunchedEffect(Unit) {
         while (true) {
             val p = PortProbe.read(context)
             now = p
             seen += p
             delay(1_000)
+            onScreen()
         }
     }
     if (!seen.anything) Running(stringResource(R.string.port_waiting))

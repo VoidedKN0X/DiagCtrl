@@ -1,5 +1,6 @@
 package com.vknxworks.diagctrl.ui.device
 
+import com.vknxworks.diagctrl.ui.common.rememberOnScreen
 import com.vknxworks.diagctrl.ui.nav.ScrollToTopOnReselect
 import com.vknxworks.diagctrl.ui.nav.DeviceRoute
 import android.hardware.Sensor
@@ -49,9 +50,11 @@ fun DeviceScreen() {
             .map { Detail(it.name, it.vendor) }
     }
     var power by remember { mutableStateOf(PowerProbe.read(context)) }
+    val onScreen = rememberOnScreen()
     LaunchedEffect(Unit) {
         while (true) {
             delay(2_000)
+            onScreen()
             power = PowerProbe.read(context)
         }
     }
