@@ -54,8 +54,9 @@ fun BackupGroup() {
 
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val text = SettingsBackups.export(c.settings.settings.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
         scope.launch {
+            val settings = c.settings.known() ?: return@launch toast(R.string.backup_save_failed)
+            val text = SettingsBackups.export(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
             val ok = runCatching {
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
@@ -98,8 +99,8 @@ fun BackupGroup() {
                 TextButton(onClick = {
                     pendingText = null
                     scope.launch {
-                        c.settings.update { cur -> SettingsBackups.apply(b, cur) }
-                        toast(R.string.backup_restored)
+                        // When it can't, the notice about the settings says so, or the message that saving failed.
+                        toast(if (c.settings.update { cur -> SettingsBackups.apply(b, cur) }) R.string.backup_restored else R.string.settings_unreadable_failed)
                     }
                 }) { Text(stringResource(R.string.backup_restore_confirm)) }
             },

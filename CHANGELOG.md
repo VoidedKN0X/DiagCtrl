@@ -4,6 +4,26 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.2.3 (2026-12-25)
+
+Some phones no longer give apps the keys they keep in the phone's separate security chip after a system update. DiagCtrl then called a right PIN wrong, and couldn't open your saved reports.
+
+Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones, made-up reports, and stand-ins for a busy and a lost key and for the fingerprint, without internet and without a crash: updating from 0.2.2 with the app lock on, where the reports stayed; turning the lock off and on again; a busy key, after which the reports were back; a lost key, where new reports were saved and the old ones joined them when the key worked again; the way back in with a fingerprint when the PIN's key was lost; damaged settings, which 0.2.2 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; and "Forgot PIN?" to the end. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Only read in the code:** what the page with your reports says while some can't be opened. **Not tried:** the tests of the phone themselves, a phone that really lost its keys and a real fingerprint.
+
+### Fixed
+- **Your PIN is no longer called wrong when the phone's key is the problem.** The lock screen says what is going on, such a try doesn't count, and after your fingerprint, or after resetting the lock with your phone's screen lock, you choose a PIN again. Your reports stay.
+- **When the phone's secure storage is only busy for a moment,** DiagCtrl tries again by itself, and your reports open without a restart. Before, they were put aside until the next start.
+- **A report is never saved unencrypted any more.** If it can't be encrypted, DiagCtrl says so, keeps it as long as it is open, and keeps trying to save it.
+- **A damaged settings file no longer silently turns your settings back to the standard ones.** DiagCtrl now says that it can't read them, with "Try again" and "Start over", and changes nothing meanwhile. Until then "Hide in screenshots" and "Hide in recent apps" are on.
+- **A save that can't be put in its place no longer removes the copy that was there.**
+- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and DiagCtrl says so.
+
+### Changed
+- Keys that still work move by themselves to new ones that aren't in the separate security chip, one step per start, and your PIN's the next time you enter it, so another system update can't lock them the same way.
+
+### Good to know
+- Reports encrypted with a key the phone really lost can't be opened by any version of DiagCtrl. They are kept on the phone, and join the new ones if the key ever works again. "Delete all reports" deletes them too.
+
 ## v0.2.2 (2026-12-23)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.2.1 with the app lock on, and the proximity and light test, watched in the phone's own sensor log: in 0.2.1 both sensors stayed on after you left the app; in this version they go off when you leave and on again when you come back.

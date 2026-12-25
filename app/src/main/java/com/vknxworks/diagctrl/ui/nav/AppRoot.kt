@@ -45,12 +45,16 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vknxworks.diagctrl.ui.components.CtrlAlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,7 +90,26 @@ import com.vknxworks.diagctrl.ui.settings.YouScreen
 fun AppRoot() {
     Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
         MainScaffold()
+        StorageWarning()
+        if (com.vknxworks.diagctrl.ui.lock.AppLock.request == null) com.vknxworks.diagctrl.ui.components.SettingsNotice(LocalContext.current.container.settings.safe)
     }
+}
+
+/**
+ * Shown once per start when a report can't be saved because the phone's key storage gives no key: DiagCtrl writes
+ * nothing unencrypted, and keeps trying while it is open.
+ */
+@Composable
+private fun StorageWarning() {
+    val notSaved by LocalContext.current.container.notSaved.collectAsStateWithLifecycle()
+    var seen by rememberSaveable { mutableStateOf(false) }
+    if (!notSaved || seen) return
+    CtrlAlertDialog(
+        onDismissRequest = { seen = true },
+        title = { Text(stringResource(R.string.storage_not_saved_title), style = MaterialTheme.typography.titleLarge) },
+        text = { Text(stringResource(R.string.storage_not_saved_body), style = MaterialTheme.typography.bodyMedium) },
+        confirmButton = { TextButton(onClick = { seen = true }) { Text(stringResource(R.string.storage_warning_ok), color = CtrlColors.Text) } },
+    )
 }
 
 private data class TopDest(val route: Any, @StringRes val label: Int, val icon: ImageVector, val selectedIcon: ImageVector)

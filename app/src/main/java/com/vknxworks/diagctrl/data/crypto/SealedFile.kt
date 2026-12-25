@@ -16,8 +16,8 @@ class SealedDataException(message: String, cause: Throwable? = null) : Exception
  *
  *     "DIAGCTRL-REST1" | IV (12) | ciphertext + tag (16)
  *
- * A file that doesn't start with that marker is an ordinary file from before encryption (JSON starts with
- * `{` or `[`) and is read as it is, so both kinds work side by side. Nothing here deletes a
+ * A file that doesn't start with that marker is an ordinary file from before encryption (its JSON starts
+ * with `[`) and is read as it is, so both kinds work side by side. Nothing here deletes a
  * readable file: a file is only ever replaced, in one step, by a copy that was first written out in full,
  * read back and checked.
  */
@@ -75,8 +75,8 @@ object SealedFile {
     }
 
     /**
-     * [plain] sealed with [key], checked by decrypting it again, or null when that check fails (the caller
-     * then keeps writing the ordinary file).
+     * [plain] sealed with [key], checked by decrypting it again, or null when that check fails (the
+     * caller then writes nothing).
      */
     fun sealChecked(key: ByteArray, plain: ByteArray): ByteArray? = try {
         val sealed = seal(key, plain)
@@ -91,12 +91,7 @@ object SealedFile {
      */
     fun writeAtomic(target: File, tmp: File, bytes: ByteArray) {
         writeSynced(tmp, bytes)
-        if (!tmp.renameTo(target)) {
-            // Only for a file system that can't rename over an existing file (Android's can). If the app
-            // dies between these two lines, [tmp] still holds the newest copy.
-            target.delete()
-            if (!tmp.renameTo(target)) throw IOException("can't replace ${target.name}")
-        }
+        if (!tmp.renameTo(target)) throw IOException("can't replace ${target.name}")
     }
 
     private fun writeSynced(file: File, bytes: ByteArray) {

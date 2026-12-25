@@ -16,6 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -34,7 +35,10 @@ class AppContainer(val context: Context) {
      * that happens on a background thread, the first time the reports are read or saved.
      */
     private val dataKeys = DataKeyStore(context.filesDir, KeystoreWrapper("diagctrl_data_at_rest"))
-    val reports = ReportRepository(context, appScope, dataKeys)
+
+    /** Reports can't be saved for now: the phone's secure storage gives no key. */
+    val notSaved = MutableStateFlow(false)
+    val reports = ReportRepository(context.filesDir, appScope, dataKeys) { notSaved.value = true }
 
     /** The plaintext copy of a shared PDF; deleted as soon as it isn't needed (see [SharedPdfCache]). */
     val sharedPdfs = SharedPdfCache(SharedPdfCache.dirIn(context.cacheDir))
@@ -69,6 +73,13 @@ class AppContainer(val context: Context) {
     fun disableLock() {
         vault.disable()
     }
+
+    /**
+     * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
+     * PIN?" everything stays: nothing is encrypted with that key. The old lock stays until [pin] is saved, so cut off
+     * before that, this can be done again.
+     */
+    suspend fun replaceLostLock(pin: String): Unit = withContext(Dispatchers.Default) { vault.setUp(pin) }
 
     /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so everything the app

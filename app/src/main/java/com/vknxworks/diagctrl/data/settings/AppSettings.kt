@@ -5,8 +5,6 @@ import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.vknxworks.diagctrl.R
@@ -14,12 +12,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import java.io.File
 import java.io.IOException
 
-val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "diagctrl")
+private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "diagctrl")
 
 /** How long DiagCtrl can be in the background before the app lock asks again (-1: only after a restart). */
 enum class LockTimeout(@StringRes val label: Int, val millis: Long) {
@@ -56,15 +55,19 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val hideRecents = booleanPreferencesKey("hide_recents")
     }
 
-    /** The saved settings; if the settings file can't be read, the defaults instead of a crash. */
-    private val prefs: Flow<Preferences> = context.appDataStore.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
+    /** The settings file. While it can't be read, the standard settings count, with what hides something on. */
+    val safe = SafePrefs(context.appDataStore, File(context.filesDir, "datastore/diagctrl.preferences_pb")) {
+        it[K.lockTimeout] = LockTimeout.IMMEDIATELY.name
+        it[K.hideScreenshots] = true
+        it[K.hideRecents] = true
     }
 
-    private val current = MutableStateFlow(AppSettings())
+    private val prefs: Flow<Preferences> = safe.dataOrCautious
+
+    private val current = MutableStateFlow(safe.cautious.toSettings())
     private val read = MutableStateFlow(false)
 
-    /** The settings; the defaults until the saved ones have been read (see [loaded]). */
+    /** The settings; the cautious ones until the saved ones have been read (see [loaded]), or while they can't be. */
     val settings: StateFlow<AppSettings> = current
 
     /**
@@ -82,6 +85,9 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         }
     }
 
+    /** The user's own settings, or null while they can't be read. */
+    suspend fun known(): AppSettings? = prefs.first().takeIf { it !== safe.cautious }?.toSettings()
+
     private fun Preferences.toSettings() = AppSettings(
         business = this[K.business] ?: "",
         technician = this[K.technician] ?: "",
@@ -91,10 +97,10 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         hideRecents = this[K.hideRecents] ?: false,
     )
 
-    /** Saves a change. If the phone's storage fails, the change is dropped instead of closing the app. */
-    suspend fun update(transform: (AppSettings) -> AppSettings) {
-        try {
-            context.appDataStore.edit { p ->
+    /** Saves a change. False, with nothing changed, when that isn't possible (settings that can't be read, a full storage). */
+    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean {
+        return try {
+            safe.edit { p ->
                 val s = transform(p.toSettings())
                 p[K.business] = s.business.take(TEXT_MAX)
                 p[K.technician] = s.technician.take(TEXT_MAX)
@@ -103,8 +109,9 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.hideScreenshots] = s.hideScreenshots
                 p[K.hideRecents] = s.hideRecents
             }
+            true
         } catch (e: IOException) {
-            // Nothing to do: the settings stay as they were.
+            false
         }
     }
 }

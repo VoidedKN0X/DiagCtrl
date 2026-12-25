@@ -91,6 +91,7 @@ fun SettingsScreen() {
 /** What goes at the top and bottom of every report, and deleting the saved reports. */
 @Composable
 private fun ReportGroup(settings: AppSettings, set: ((AppSettings) -> AppSettings) -> Unit) {
+    val context = LocalContext.current
     val c = LocalContext.current.container
     val reports by c.reports.reports.collectAsStateWithLifecycle()
     var editing by remember { mutableStateOf<Int?>(null) }
@@ -113,8 +114,11 @@ private fun ReportGroup(settings: AppSettings, set: ((AppSettings) -> AppSetting
             1 -> stringResource(R.string.technician) to settings.technician
             else -> stringResource(R.string.contact) to settings.contact
         }
-        NameDialog(title, initial, max = TEXT_MAX, allowBlank = true, onDismiss = { editing = null }) { v ->
-            set { s -> when (which) { 0 -> s.copy(business = v); 1 -> s.copy(technician = v); else -> s.copy(contact = v) } }
+        // What the box started with, also when the saved name arrives while it is open.
+        val shown = remember(which) { initial }
+        NameDialog(title, shown, max = TEXT_MAX, allowBlank = true, onDismiss = { editing = null }) { v ->
+            // Only what was changed here: an empty box may stand for a name that couldn't be read yet.
+            if (v != shown) set { s -> when (which) { 0 -> s.copy(business = v); 1 -> s.copy(technician = v); else -> s.copy(contact = v) } }
             editing = null
         }
     }
@@ -125,7 +129,8 @@ private fun ReportGroup(settings: AppSettings, set: ((AppSettings) -> AppSetting
             confirm = stringResource(R.string.delete),
             onDismiss = { confirmClear = false },
             onConfirm = {
-                c.reports.clear()
+                val app = context.applicationContext
+                c.reports.clear { app.mainExecutor.execute { Toast.makeText(app, R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show() } }
                 c.clearSharedPdfs()
                 confirmClear = false
             },
