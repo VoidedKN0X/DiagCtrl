@@ -103,7 +103,7 @@ fun BackupGroup() {
                     pendingText = null
                     scope.launch {
                         // When it can't, the notice about the settings says so, or the message that saving failed.
-                        toast(if (c.settings.update { cur -> SettingsBackups.apply(b, cur) }) R.string.backup_restored else R.string.settings_unreadable_failed)
+                        if (c.settings.update { cur -> SettingsBackups.apply(b, cur) }) toast(R.string.backup_restored)
                     }
                 }) { Text(stringResource(R.string.backup_restore_confirm)) }
             },
