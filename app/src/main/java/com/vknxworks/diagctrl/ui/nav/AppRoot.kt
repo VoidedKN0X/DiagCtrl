@@ -92,6 +92,7 @@ fun AppRoot() {
         MainScaffold()
         StorageWarning()
         if (com.vknxworks.diagctrl.ui.lock.AppLock.request == null) com.vknxworks.diagctrl.ui.components.SettingsNotice(LocalContext.current.container.settings.safe)
+        com.vknxworks.diagctrl.ui.components.NotSavedNotice(LocalContext.current.container.settings.notSaved)
     }
 }
 

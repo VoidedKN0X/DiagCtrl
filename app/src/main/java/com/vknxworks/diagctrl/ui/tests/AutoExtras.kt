@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -107,20 +108,21 @@ fun RecordAndListen() {
 fun WirelessFixes(r: TestResult?) {
     if (r == null || r.outcome != Outcome.SKIPPED) return
     val context = LocalContext.current
+    val texts = LocalResources.current
     val fixes = buildList<Pair<Int, () -> Unit>> {
         val notes = r.details.map { it.value }
-        if (context.getString(R.string.v_turn_on_wifi) in notes) add(R.string.fix_wifi to { openSettings(context, Settings.Panel.ACTION_WIFI) })
-        if (context.getString(R.string.v_turn_on_bluetooth) in notes) add(R.string.fix_bluetooth to {
+        if (texts.getString(R.string.v_turn_on_wifi) in notes) add(R.string.fix_wifi to { openSettings(context, Settings.Panel.ACTION_WIFI) })
+        if (texts.getString(R.string.v_turn_on_bluetooth) in notes) add(R.string.fix_bluetooth to {
             runCatching {
                 AppLock.expectReturn()
                 context.findActivity()?.startActivity(android.content.Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
             }
             Unit
         })
-        if (context.getString(R.string.v_scan_needs_location) in notes || context.getString(R.string.v_turn_on_location) in notes) {
+        if (texts.getString(R.string.v_scan_needs_location) in notes || texts.getString(R.string.v_turn_on_location) in notes) {
             add(R.string.fix_location to { openSettings(context, Settings.ACTION_LOCATION_SOURCE_SETTINGS) })
         }
-        if (context.getString(R.string.v_turn_on_nfc) in notes) add(R.string.fix_nfc to { openSettings(context, Settings.ACTION_NFC_SETTINGS) })
+        if (texts.getString(R.string.v_turn_on_nfc) in notes) add(R.string.fix_nfc to { openSettings(context, Settings.ACTION_NFC_SETTINGS) })
     }
     fixes.forEach { (label, action) -> WideSecondary(stringResource(label), action) }
 }
@@ -219,7 +221,7 @@ fun NfcTest(host: TestHost) {
 /** Satellites as they're found, then the result. */
 @Composable
 fun GpsTest(host: TestHost) {
-    val context = LocalContext.current
+    val texts = LocalResources.current
     var live by remember { mutableStateOf(WirelessProbe.Gnss()) }
     AutoTest(
         host,
@@ -230,8 +232,8 @@ fun GpsTest(host: TestHost) {
             DetailGroup(
                 null,
                 listOf(
-                    Detail(context.getString(R.string.v_sats_in_view), live.inView.toString()),
-                    Detail(context.getString(R.string.v_sats_used), live.used.toString()),
+                    Detail(texts.getString(R.string.v_sats_in_view), live.inView.toString()),
+                    Detail(texts.getString(R.string.v_sats_used), live.used.toString()),
                 ),
                 footer = stringResource(R.string.gps_how),
             )

@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.vknxworks.diagctrl.R
 import com.vknxworks.diagctrl.data.diag.CameraProbe
@@ -34,6 +35,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun DeviceScreen() {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val info = remember { DeviceInfo.collect(context) }
     val cameras = remember {
         val counts = HashMap<Int?, Int>()
@@ -41,7 +43,7 @@ fun DeviceScreen() {
             val n = counts.getOrDefault(cam.facing, 0)
             counts[cam.facing] = n + 1
             val label = CameraProbe.label(context, cam, n)
-            Detail(label, listOfNotNull(if (cam.flash) context.getString(R.string.v_flash) else null, if (cam.ois) "OIS" else null, if (cam.physicalId != null) context.getString(R.string.v_lens_of_multi) else null).joinToString(" · ").ifBlank { "–" })
+            Detail(label, listOfNotNull(if (cam.flash) texts.getString(R.string.v_flash) else null, if (cam.ois) "OIS" else null, if (cam.physicalId != null) texts.getString(R.string.v_lens_of_multi) else null).joinToString(" · ").ifBlank { "–" })
         }
     }
     val sensors = remember {
@@ -60,13 +62,13 @@ fun DeviceScreen() {
     }
     val p = power
     val battery = if (p == null) emptyList() else listOfNotNull(
-        p.level?.let { Detail(context.getString(R.string.v_level), Fmt.percent(it)) },
-        Detail(context.getString(R.string.v_health), PowerProbe.healthLabel(context, p.health)),
-        p.tempC?.let { Detail(context.getString(R.string.v_temperature), Fmt.celsius(it)) },
-        p.volts?.let { Detail(context.getString(R.string.v_voltage), Fmt.volts(it)) },
-        p.currentMa?.let { Detail(context.getString(if (p.charging) R.string.v_current_in else R.string.v_current_out), Fmt.milliamps(it)) },
+        p.level?.let { Detail(texts.getString(R.string.v_level), Fmt.percent(it)) },
+        Detail(texts.getString(R.string.v_health), PowerProbe.healthLabel(context, p.health)),
+        p.tempC?.let { Detail(texts.getString(R.string.v_temperature), Fmt.celsius(it)) },
+        p.volts?.let { Detail(texts.getString(R.string.v_voltage), Fmt.volts(it)) },
+        p.currentMa?.let { Detail(texts.getString(if (p.charging) R.string.v_current_in else R.string.v_current_out), Fmt.milliamps(it)) },
         PowerProbe.cyclesDetail(context, p),
-        Detail(context.getString(R.string.v_source), PowerProbe.sourceLabel(context, p.plugged)),
+        Detail(texts.getString(R.string.v_source), PowerProbe.sourceLabel(context, p.plugged)),
     )
     val page = rememberScrollState()
     ScrollToTopOnReselect(DeviceRoute, page)

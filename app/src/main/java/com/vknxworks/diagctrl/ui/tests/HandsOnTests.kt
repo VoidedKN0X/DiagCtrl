@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.vknxworks.diagctrl.R
@@ -88,6 +89,7 @@ fun openSettings(context: Context, action: String) {
 @Composable
 fun ProximityTest(host: TestHost) {
     val context = LocalContext.current
+    val texts = androidx.compose.ui.platform.LocalResources.current
     val sm = remember { SensorProbe.manager(context) }
     val prox = remember { sm?.getDefaultSensor(Sensor.TYPE_PROXIMITY) }
     val light = remember { sm?.getDefaultSensor(Sensor.TYPE_LIGHT) }
@@ -126,8 +128,8 @@ fun ProximityTest(host: TestHost) {
     val proxDone = prox == null || sawFarAgain
     val lightDone = light == null || lightChanged
     fun details() = buildList {
-        add(Detail(context.getString(R.string.s_proximity), context.getString(if (prox == null) R.string.v_not_present else if (sawFarAgain) R.string.v_ok else R.string.v_not_tried)))
-        add(Detail(context.getString(R.string.s_light), if (light == null) context.getString(R.string.v_not_present) else "${Fmt.dec(minLux.coerceAtMost(maxLux).toDouble(), 0)}–${Fmt.dec(maxLux.toDouble(), 0)} lx"))
+        add(Detail(texts.getString(R.string.s_proximity), texts.getString(if (prox == null) R.string.v_not_present else if (sawFarAgain) R.string.v_ok else R.string.v_not_tried)))
+        add(Detail(texts.getString(R.string.s_light), if (light == null) texts.getString(R.string.v_not_present) else "${Fmt.dec(minLux.coerceAtMost(maxLux).toDouble(), 0)}–${Fmt.dec(maxLux.toDouble(), 0)} lx"))
     }
     LaunchedEffect(proxDone, lightDone) {
         if (proxDone && lightDone && !finished) {
@@ -149,6 +151,7 @@ fun ProximityTest(host: TestHost) {
 @Composable
 fun FlashTest(host: TestHost) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val ids = remember { CameraProbe.flashIds(context) }
     if (ids.isEmpty()) {
         LaunchedEffect(Unit) { host.finish(TestResult(host.id, Outcome.NOT_PRESENT)) }
@@ -174,7 +177,7 @@ fun FlashTest(host: TestHost) {
             )
         }
     }
-    val d = Detail(context.getString(R.string.v_flashes), ids.size.toString())
+    val d = Detail(texts.getString(R.string.v_flashes), ids.size.toString())
     JudgeButtons(onPass = { host.pass(d) }, onFail = { host.fail(d) }, passLabel = stringResource(R.string.flash_lit), failLabel = stringResource(R.string.flash_dark))
 }
 
@@ -183,16 +186,17 @@ fun FlashTest(host: TestHost) {
 @Composable
 fun BiometricTest(host: TestHost) {
     val context = LocalContext.current
+    val texts = androidx.compose.ui.platform.LocalResources.current
     var state by remember { mutableStateOf(BiometricProbe.state(context)) }
     var misses by remember { mutableIntStateOf(0) }
     var message by remember { mutableStateOf<String?>(null) }
     val kinds = remember { BiometricProbe.kinds(context) }
     fun details(recognised: Boolean? = null) = listOfNotNull(
-        kinds.takeIf { it.isNotBlank() }?.let { Detail(context.getString(R.string.v_kind), it) },
-        Detail(context.getString(R.string.v_strong_biometric), context.getString(if (BiometricProbe.strong(context)) R.string.v_yes else R.string.v_no)),
-        recognised?.let { Detail(context.getString(R.string.v_recognised), context.getString(if (it) R.string.v_yes else R.string.v_no)) },
+        kinds.takeIf { it.isNotBlank() }?.let { Detail(texts.getString(R.string.v_kind), it) },
+        Detail(texts.getString(R.string.v_strong_biometric), texts.getString(if (BiometricProbe.strong(context)) R.string.v_yes else R.string.v_no)),
+        recognised?.let { Detail(texts.getString(R.string.v_recognised), texts.getString(if (it) R.string.v_yes else R.string.v_no)) },
         // Only worth a line when a scan actually missed.
-        misses.takeIf { it > 0 }?.let { Detail(context.getString(R.string.v_not_recognised), it.toString()) },
+        misses.takeIf { it > 0 }?.let { Detail(texts.getString(R.string.v_not_recognised), it.toString()) },
     )
     // Coming back from the phone's settings after adding a fingerprint.
     LaunchedEffect(AppLock.returns) { state = BiometricProbe.state(context) }
@@ -212,10 +216,10 @@ fun BiometricTest(host: TestHost) {
             WidePrimary(stringResource(R.string.bio_scan), {
                 val activity = context.findActivity() ?: return@WidePrimary
                 val prompt = BiometricPrompt.Builder(activity)
-                    .setTitle(context.getString(R.string.bio_prompt_title))
-                    .setSubtitle(context.getString(R.string.bio_prompt_sub))
+                    .setTitle(texts.getString(R.string.bio_prompt_title))
+                    .setSubtitle(texts.getString(R.string.bio_prompt_sub))
                     .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
-                    .setNegativeButton(context.getString(R.string.cancel), activity.mainExecutor) { _, _ -> }
+                    .setNegativeButton(texts.getString(R.string.cancel), activity.mainExecutor) { _, _ -> }
                     .build()
                 prompt.authenticate(CancellationSignal(), activity.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                     override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
@@ -250,6 +254,7 @@ fun BiometricTest(host: TestHost) {
 @Composable
 fun ButtonsTest(host: TestHost) {
     val context = LocalContext.current
+    val texts = androidx.compose.ui.platform.LocalResources.current
     val session = context.container.session
     var up by remember { mutableStateOf(false) }
     var down by remember { mutableStateOf(false) }
@@ -288,10 +293,10 @@ fun ButtonsTest(host: TestHost) {
     val yes = stringResource(R.string.v_yes)
     val no = stringResource(R.string.v_not_tried)
     fun details() = buildList {
-        add(Detail(context.getString(R.string.key_volume_up), if (up) yes else no))
-        add(Detail(context.getString(R.string.key_volume_down), if (down) yes else no))
-        add(Detail(context.getString(R.string.key_power), if (power) yes else no))
-        if (others.isNotEmpty()) add(Detail(context.getString(R.string.key_other), others.joinToString(" · ") { KeyEvent.keyCodeToString(it).removePrefix("KEYCODE_") }))
+        add(Detail(texts.getString(R.string.key_volume_up), if (up) yes else no))
+        add(Detail(texts.getString(R.string.key_volume_down), if (down) yes else no))
+        add(Detail(texts.getString(R.string.key_power), if (power) yes else no))
+        if (others.isNotEmpty()) add(Detail(texts.getString(R.string.key_other), others.joinToString(" · ") { KeyEvent.keyCodeToString(it).removePrefix("KEYCODE_") }))
     }
     LaunchedEffect(up, down, power) {
         if (up && down && power) {
@@ -315,6 +320,7 @@ fun ButtonsTest(host: TestHost) {
 @Composable
 fun ChargingTest(host: TestHost) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     var now by remember { mutableStateOf<PowerState?>(null) }
     val samples = remember { mutableStateListOf<PowerState>() }
     var result by remember { mutableStateOf<TestResult?>(null) }
@@ -341,12 +347,12 @@ fun ChargingTest(host: TestHost) {
         } else {
             Running(stringResource(R.string.charging_measuring, samples.size, 10))
             DetailGroup(null, listOfNotNull(
-                Detail(context.getString(R.string.v_source), PowerProbe.sourceLabel(context, p.plugged)),
-                p.currentMa?.let { Detail(context.getString(R.string.v_current), Fmt.milliamps(it)) },
-                p.watts?.let { Detail(context.getString(R.string.v_power), Fmt.watts(it)) },
+                Detail(texts.getString(R.string.v_source), PowerProbe.sourceLabel(context, p.plugged)),
+                p.currentMa?.let { Detail(texts.getString(R.string.v_current), Fmt.milliamps(it)) },
+                p.watts?.let { Detail(texts.getString(R.string.v_power), Fmt.watts(it)) },
             ))
         }
-        WideSecondary(stringResource(R.string.charging_wont), { host.finish(TestResult(host.id, Outcome.FAIL, listOf(Detail(context.getString(R.string.v_note), context.getString(R.string.charging_wont_note))), manual = true)) })
+        WideSecondary(stringResource(R.string.charging_wont), { host.finish(TestResult(host.id, Outcome.FAIL, listOf(Detail(texts.getString(R.string.v_note), texts.getString(R.string.charging_wont_note))), manual = true)) })
     } else {
         ResultView(r)
         Spacer(Modifier.size(4.dp))

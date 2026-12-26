@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -94,13 +95,14 @@ private val DISPLAY_COLOURS = listOf(
 @Composable
 fun DisplayTest(host: TestHost) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     var step by remember { mutableIntStateOf(-1) }
     var seen by remember { mutableStateOf(false) }
     val steps = DISPLAY_COLOURS.size + 1
     val details = remember {
         listOfNotNull(
-            DeviceInfo.display(context)?.let { Detail(context.getString(R.string.d_display), it) },
-            DeviceInfo.refreshRates(context)?.let { Detail(context.getString(R.string.d_refresh), it) },
+            DeviceInfo.display(context)?.let { Detail(texts.getString(R.string.d_display), it) },
+            DeviceInfo.refreshRates(context)?.let { Detail(texts.getString(R.string.d_refresh), it) },
         )
     }
     DetailGroup(null, details)
@@ -148,13 +150,13 @@ private const val GRID_ROWS = 15
  */
 @Composable
 fun TouchTest(host: TestHost) {
-    val context = LocalContext.current
+    val texts = androidx.compose.ui.platform.LocalResources.current
     var open by remember { mutableStateOf(false) }
     val touched = remember { mutableStateMapOf<Int, Boolean>() }
     var tried by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
     val total = GRID_COLS * GRID_ROWS
-    fun coverage() = Detail(context.getString(R.string.v_coverage), Fmt.percent(touched.size.toDouble() / total))
+    fun coverage() = Detail(texts.getString(R.string.v_coverage), Fmt.percent(touched.size.toDouble() / total))
     if (open) {
         FullScreen(onClose = { open = false; tried = true }) {
             Canvas(
@@ -204,11 +206,11 @@ fun TouchTest(host: TestHost) {
 /** Shows a circle under every finger on the screen and counts the most at once. */
 @Composable
 fun MultiTouchTest(host: TestHost) {
-    val context = LocalContext.current
+    val texts = androidx.compose.ui.platform.LocalResources.current
     var open by remember { mutableStateOf(false) }
     var most by remember { mutableIntStateOf(0) }
     val points = remember { mutableStateListOf<Offset>() }
-    fun detail() = Detail(context.getString(R.string.v_most_fingers), most.toString())
+    fun detail() = Detail(texts.getString(R.string.v_most_fingers), most.toString())
     if (open) {
         FullScreen(onClose = { open = false }) {
             Canvas(

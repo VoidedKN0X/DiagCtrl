@@ -55,7 +55,10 @@ fun BackupGroup() {
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
-            val settings = c.settings.known() ?: return@launch toast(R.string.backup_save_failed)
+            val settings = c.settings.known() ?: run {
+                withContext(Dispatchers.IO) { com.vknxworks.diagctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
+                return@launch toast(R.string.backup_save_failed)
+            }
             val text = SettingsBackups.export(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
             val ok = runCatching {
                 withContext(Dispatchers.IO) {

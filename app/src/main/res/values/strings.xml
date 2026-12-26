@@ -36,6 +36,7 @@
     <string name="lock_enter_pin">Enter your PIN</string>
     <string name="lock_pin_required">Enter your PIN. It\'s needed after a restart and every 72 hours.</string>
     <string name="lock_wrong_pin">Wrong PIN</string>
+    <string name="lock_saving">Saving…</string>
     <string name="lock_too_many">Too many tries. Try again in %1$d s</string>
     <string name="lock_forgot">Forgot PIN?</string>
     <string name="lock_forgot_title">Forgot your PIN?</string>
@@ -47,7 +48,7 @@
     <string name="lock_erase_continue">Continue</string>
     <string name="lock_erase_sure_title">Erase it for good?</string>
     <string name="lock_erase_sure_body">This can\'t be undone. DiagCtrl closes and starts as if it was just installed.</string>
-    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear DiagCtrl\'s storage in Android\'s settings.</string>
+    <string name="lock_erase_failed">The app lock is still on: not everything could be deleted. Try again.</string>
     <string name="lock_choose_pin">Choose an app PIN</string>
     <string name="lock_change_pin">Change app PIN</string>
     <string name="lock_change_intro">At least %1$d digits, different from your phone\'s PIN.</string>
@@ -512,4 +513,5 @@
     <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept.</string>
     <string name="settings_unreadable_back">Back</string>
     <string name="settings_unreadable_failed">That didn\'t work.</string>
+    <string name="setting_not_saved">Not saved: your phone\'s storage may be full.</string>
 </resources>

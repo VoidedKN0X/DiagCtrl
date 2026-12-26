@@ -36,6 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -183,6 +184,7 @@ fun SaveReportScreen() {
 @Composable
 fun ReportScreen(id: Long) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -227,7 +229,7 @@ fun ReportScreen(id: Long) {
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             send.clipData = ClipData.newRawUri(file.name, uri)
             AppLock.expectReturn()
-            runCatching { context.startActivity(Intent.createChooser(send, context.getString(R.string.share_pdf))) }
+            runCatching { context.startActivity(Intent.createChooser(send, texts.getString(R.string.share_pdf))) }
             // The plaintext copy is only needed while the other app picks it up.
             c.scheduleSharedPdfCleanup()
         }
@@ -239,7 +241,7 @@ fun ReportScreen(id: Long) {
             .putExtra(Intent.EXTRA_SUBJECT, report.title)
             .putExtra(Intent.EXTRA_TEXT, ReportExport.text(context, report))
         AppLock.expectReturn()
-        runCatching { context.startActivity(Intent.createChooser(send, context.getString(R.string.share_text))) }
+        runCatching { context.startActivity(Intent.createChooser(send, texts.getString(R.string.share_text))) }
     }
 
     Column(Modifier.fillMaxSize()) {
