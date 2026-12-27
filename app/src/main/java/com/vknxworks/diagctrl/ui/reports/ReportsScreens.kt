@@ -200,10 +200,16 @@ fun ReportScreen(id: Long) {
     }
     val savePdf = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
+        c.appScope.launch(Dispatchers.Main) {
             val ok = withContext(Dispatchers.IO) {
-                runCatching { context.contentResolver.openOutputStream(uri)?.use { ReportExport.pdf(context, report, it) } != null }.getOrDefault(false)
+                runCatching {
+                    // Made before the chosen file is opened: opening it empties one that was there already.
+                    val pdf = java.io.ByteArrayOutputStream().also { ReportExport.pdf(context, report, it) }
+                    com.vknxworks.diagctrl.data.ChosenFile.write(context.contentResolver, uri) { pdf.writeTo(it) }
+                }.isSuccess
             }
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.diagctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
             Toast.makeText(context, if (ok) R.string.pdf_saved else R.string.pdf_failed, Toast.LENGTH_SHORT).show()
         }
     }

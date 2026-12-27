@@ -54,17 +54,19 @@ fun BackupGroup() {
 
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
+        c.appScope.launch(Dispatchers.Main) {
             val settings = c.settings.known() ?: run {
                 withContext(Dispatchers.IO) { com.vknxworks.diagctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
                 return@launch toast(R.string.backup_save_failed)
             }
-            val text = SettingsBackups.export(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
             val ok = runCatching {
+                val text = SettingsBackups.export(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
-                    context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
+                    com.vknxworks.diagctrl.data.ChosenFile.write(context.contentResolver, uri) { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }
             }.isSuccess
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.diagctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
             toast(if (ok) R.string.backup_saved else R.string.backup_save_failed)
         }
     }
