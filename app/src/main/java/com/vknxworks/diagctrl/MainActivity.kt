@@ -1,5 +1,6 @@
 package com.vknxworks.diagctrl
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.KeyEvent
@@ -29,6 +30,7 @@ class MainActivity : ComponentActivity() {
      * The button test: while it listens, the volume and other hardware keys go to it instead of changing the
      * volume. Every other time they work as usual.
      */
+    @SuppressLint("RestrictedApi") // Android's own method; only androidx's version in between is marked as internal
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val session = container.session
         if (session.captureKeys && event.keyCode in CAPTURED_KEYS) {
