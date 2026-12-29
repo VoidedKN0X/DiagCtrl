@@ -4,6 +4,15 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.2.5 (2026-12-29)
+
+Checked before this release was published, with test copies shrunk like the released one that can't use the network, and without a crash of DiagCtrl. On a Samsung Galaxy S9: updated from 0.2.4 with the app lock on, the PIN was kept; the lock was turned off and on again, each with a restart; the display test was done and saved as a report; "Forgot PIN?" could be read to its end and had whole buttons, in four languages at the largest text and in English at the normal size, upright and on its side; the status bar behind an open list followed a change between light and dark; the icon in the list of apps and on the home page, by day and by night, and in Android's themed icons. On an Android emulator: the question for the business name in three text sizes, on its side and with the keyboard open. **Not tried:** a real finger, the other tests of a phone, and other home screens than the one of the test phone.
+
+### Fixed
+- With the phone on its side, or with large text, a question uses more of the screen and scrolls as a whole, so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
+- While a list is open at the bottom of the screen, the letters of the status bar follow a change between light and dark.
+- The app's icon stands in the middle of the round shape that Android cuts out.
+
 ## v0.2.4 (2026-12-27)
 
 Checked before this release was published. On a Samsung Galaxy S9 with a build like the released one: updated from 0.2.3 with the app lock on, where the PIN and the settings were kept and a wrong PIN was refused; Back pressed twice while a new PIN was being saved; the lock turned off, and on again after a restart; the PIN page on its side in German at the largest text, also turned in the middle of a PIN; the main pages opened; the settings saved to a file and taken back. On an Android emulator with a test build: settings saved after Android had ended DiagCtrl behind its file page; settings that can't be read, where no file was written and an earlier one stayed as it was; damaged settings with "Try again" and "Start over"; a damaged lock file, where the PIN still worked, and its copy damaged as well, where DiagCtrl stayed locked; a setting that couldn't be saved; a pretended fingerprint in Android's own prompt, where the switch asked for the PIN first; "Forgot PIN?" with a real screen lock, which changed nothing until the screen lock was given; and a report saved as a PDF, also after Android had ended DiagCtrl behind the file page. **Not tried:** a real finger, "Forgot PIN?" on a phone with a screen lock, a phone with full storage, the tests themselves.
