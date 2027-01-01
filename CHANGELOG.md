@@ -4,6 +4,14 @@ What changed in each DiagCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.2.6 (2027-01-01)
+
+Checked before this release was published, with builds shrunk like the released one, without internet, and without a crash. **On a Samsung Galaxy S9:** updated from 0.2.5 with the app lock on, where a wrong PIN was refused and the right one opened the app; a new PIN, with Back tapped twice while it was being saved; the lock off and on again, with restarts; the display test done by hand, and its report, with a long name and a note, saved and found again after a restart; seven settings changed, kept as well; and a panel that fills the screen on its side, when to lock again, in six text sizes on its side and in three upright: opened, an entry tapped, scrolled to its last line and closed with Back. **Not tried:** the other tests of a phone, and a real fingerprint; nothing in them changed.
+
+### Fixed
+- **A panel that fills almost the whole screen reacts to taps.** In two of the Ctrl apps, such a panel took no tap and didn't close with Back, with the phone on its side or with large text. DiagCtrl has the same kind of panel; a narrow strip above it stays free now.
+- With large text or the phone on its side, the question about settings that can't be read scrolls to its end, like the other questions.
+
 ## v0.2.5 (2026-12-29)
 
 Checked before this release was published, with test copies shrunk like the released one that can't use the network, and without a crash of DiagCtrl. On a Samsung Galaxy S9: updated from 0.2.4 with the app lock on, the PIN was kept; the lock was turned off and on again, each with a restart; the display test was done and saved as a report; "Forgot PIN?" could be read to its end and had whole buttons, in four languages at the largest text and in English at the normal size, upright and on its side; the status bar behind an open list followed a change between light and dark; the icon in the list of apps and on the home page, by day and by night, and in Android's themed icons. On an Android emulator: the question for the business name in three text sizes, on its side and with the keyboard open. **Not tried:** a real finger, the other tests of a phone, and other home screens than the one of the test phone.
